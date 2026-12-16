@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Geist, Geist_Mono, Pacifico } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Pacifico } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { CursorField } from "@/components/ui/cursor-field";
 import { data } from "@/data/data";
 import Image from "next/image";
 import { Analytics } from "@vercel/analytics/next";
@@ -23,6 +24,12 @@ const geistMono = Geist_Mono({
 
 const pacifico = Pacifico({
   variable: "--font-script",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-display",
   subsets: ["latin"],
   weight: "400",
 });
@@ -75,9 +82,11 @@ export default function RootLayout({
     <ViewTransitions>
       <html lang="en" suppressHydrationWarning>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} antialiased relative`}
+          className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} ${instrument.variable} antialiased relative`}
         >
           <ThemeProvider attribute="class" defaultTheme="dark">
+            <CursorField />
+            <div className="relative z-10">
             <Navbar navItems={data.nav} />
             <CommandPalette posts={palettePosts} />
             <Image
@@ -92,6 +101,7 @@ export default function RootLayout({
             />
             {children}
             <Footer />
+            </div>
           </ThemeProvider>
           <Analytics />
         </body>

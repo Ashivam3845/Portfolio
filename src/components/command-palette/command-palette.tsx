@@ -120,11 +120,11 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
 
     const copyEmail = useCallback(async () => {
         try {
-            await navigator.clipboard.writeText("shivypat02@gmail.com");
+            await navigator.clipboard.writeText("ashivam179@gmail.com");
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
         } catch {
-            window.location.href = "mailto:shivypat02@gmail.com";
+            window.location.href = "mailto:ashivam179@gmail.com";
         }
     }, []);
 
@@ -228,7 +228,7 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
                                     )
                                 }
                                 label={copied ? "Copied!" : "Copy email"}
-                                sublabel="shivypat02@gmail.com"
+                                sublabel="ashivam179@gmail.com"
                                 keywords={["email", "contact", "mail"]}
                                 onSelect={copyEmail}
                             />
@@ -254,11 +254,11 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
                             <Item
                                 icon={<IconBrandGithub className="h-4 w-4" />}
                                 label="GitHub"
-                                sublabel="github.com/shivy02"
+                                sublabel="github.com/Ashivam3845"
                                 onSelect={() =>
                                     run(() =>
                                         window.open(
-                                            "https://github.com/shivy02",
+                                            "https://github.com/Ashivam3845",
                                             "_blank",
                                             "noopener,noreferrer",
                                         ),
@@ -268,11 +268,11 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
                             <Item
                                 icon={<IconBrandLinkedin className="h-4 w-4" />}
                                 label="LinkedIn"
-                                sublabel="linkedin.com/in/shivam-patel-363747214"
+                                sublabel="linkedin.com/in/ashivam179"
                                 onSelect={() =>
                                     run(() =>
                                         window.open(
-                                            "https://www.linkedin.com/in/shivam-patel-363747214/",
+                                            "https://linkedin.com/in/ashivam179",
                                             "_blank",
                                             "noopener,noreferrer",
                                         ),
@@ -285,7 +285,7 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
                                 onSelect={() =>
                                     run(() => {
                                         window.location.href =
-                                            "mailto:shivypat02@gmail.com";
+                                            "mailto:ashivam179@gmail.com";
                                     })
                                 }
                             />

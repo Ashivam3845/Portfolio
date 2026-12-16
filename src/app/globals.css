@@ -307,6 +307,49 @@ html.dark code[data-theme] span {
   }
 }
 
+.sculpture-ring {
+  position: absolute;
+  inset: 6%;
+  border-radius: 9999px;
+  border: 1px solid rgba(180, 110, 20, 0.28);
+  transform: rotateX(var(--pitch, 18deg)) rotateY(var(--yaw, -10deg));
+  box-shadow: 0 0 40px rgba(255, 170, 40, 0.08), inset 0 0 30px rgba(255, 180, 60, 0.05);
+  pointer-events: none;
+}
+
+.dark .sculpture-ring {
+  border-color: rgba(255, 196, 92, 0.28);
+}
+
+.sculpture-ring-b {
+  inset: 16%;
+  border-color: rgba(124, 58, 237, 0.28);
+  transform: rotateX(calc(var(--pitch, 12deg) * -0.8)) rotateY(calc(var(--yaw, 8deg) * 1.35));
+}
+
+.dark .sculpture-ring-b {
+  border-color: rgba(176, 130, 255, 0.35);
+}
+
+.sculpture-ring-c {
+  inset: 28%;
+  border-color: rgba(180, 110, 20, 0.22);
+  border-style: dashed;
+  transform: rotateX(calc(var(--pitch, 8deg) * 1.4)) rotateY(calc(var(--yaw, 6deg) * -1));
+}
+
+.dark .sculpture-ring-c {
+  border-color: rgba(255, 220, 160, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpture-ring,
+  .sculpture-ring-b,
+  .sculpture-ring-c {
+    transform: none;
+  }
+}
+
 .prose code[data-line-numbers] {
   counter-reset: line;
 }

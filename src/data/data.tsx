@@ -1,4 +1,29 @@
-import { IconHome, IconBrandGithub, IconBrush, IconBriefcase2, IconBrandLinkedin, IconMail, IconBrandInstagram, IconPencil } from "@tabler/icons-react"
+import { IconHome, IconBrandGithub, IconBrush, IconBriefcase2, IconBrandLinkedin, IconMail, IconPencil } from "@tabler/icons-react"
+
+export interface ExperienceEntry {
+  image: string;
+  company: string;
+  role: string;
+  date: string;
+  description: string;
+  location: string;
+  skills: string[];
+  href?: string;
+}
+
+export interface ProjectEntry {
+  title: string;
+  href: string;
+  dates: string;
+  active: boolean;
+  type: string;
+  technologies: string[];
+  description: string;
+  image?: string;
+  video?: string;
+  thumbnail?: string;
+}
+
 export const data = {
   experience: [
     {
@@ -19,9 +44,9 @@ export const data = {
       location: "India",
       skills: ["IT Support", "Web Development", "Business Operations"],
     }
-  ],
+  ] as ExperienceEntry[],
 
-  projects :[
+  projects: [
     {
       title: "Jatayu: Autonomous Rescue Drone",
       href: "#",
@@ -62,7 +87,7 @@ export const data = {
       description: "A professional co-pilot dashboard to assist advocates in summarizing documents and retrieving legal precedents.",
       image: "/projects/legal-ai.jpg",
     }
-  ],
+  ] as ProjectEntry[],
 
   contact : [
     {

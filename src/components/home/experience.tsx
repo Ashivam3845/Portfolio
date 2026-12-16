@@ -86,8 +86,8 @@ export const ExperienceItem = ({
   );
 
   return (
-    <div className="group/glow relative overflow-hidden p-4 border rounded-xl sm:rounded-lg bg-background transition-all duration-400">
-      <SpotlightGlow />
+    <div className="group/glow relative overflow-hidden p-4 border border-border/70 rounded-xl sm:rounded-lg bg-background/80 backdrop-blur-md hover:border-amber-500/30 dark:hover:border-amber-300/25 transition-all duration-300">
+      <SpotlightGlow color="rgba(255, 196, 92, 0.12)" />
       <div className="flex flex-row space-x-2">
         {href ? (
           <a

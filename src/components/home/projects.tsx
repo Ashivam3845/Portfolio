@@ -34,11 +34,11 @@ export default function Projects() {
                             title={item.title}
                             description={item.description}
                             dates={item.dates}
+                            type={item.type}
                             tags={item.technologies}
-                            // image={item.image}
+                            image={item.image}
                             video={item.video}
                             thumbnail={item.thumbnail}
-                        // links={item.links}
                         />
                     </BlurFade>
                 ))}
@@ -51,6 +51,7 @@ interface Props {
     href?: string;
     description: string;
     dates: string;
+    type?: string;
     tags: readonly string[];
     link?: string;
     image?: string;
@@ -64,9 +65,30 @@ interface Props {
     className?: string;
 }
 
-export function ProjectCard({ title, href, description, tags, link, image, video, thumbnail, links }: Props) {
+export function ProjectCard({ title, href, description, dates, type, tags, link, image, video, thumbnail, links }: Props) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const cardRef = useRef<HTMLDivElement>(null);
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
+    const tilt = (e: React.MouseEvent<HTMLDivElement>) => {
+        const el = cardRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        el.style.setProperty("--mx", `${px * 100}%`);
+        el.style.setProperty("--my", `${py * 100}%`);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        el.style.transition = "transform 80ms linear";
+        el.style.transform = `perspective(900px) rotateX(${(py - 0.5) * -8}deg) rotateY(${(px - 0.5) * 10}deg) translateY(-4px)`;
+    };
+
+    const resetTilt = () => {
+        const el = cardRef.current;
+        if (!el) return;
+        el.style.transition = "transform 500ms ease";
+        el.style.transform = "";
+    };
 
     useEffect(() => {
         const video = videoRef.current;
@@ -107,13 +129,25 @@ export function ProjectCard({ title, href, description, tags, link, image, video
         };
     }, []);
 
-    return (
-        <Link href={href || "#"} className="block h-full group">
+    const hasLink = Boolean(href && href !== "#");
+
+    const cardBody = (
             <Card
+                ref={cardRef}
+                onMouseMove={tilt}
+                onMouseLeave={resetTilt}
                 className={
-                    "relative flex flex-col overflow-hidden border hover:shadow-md transition-all duration-300 ease-out h-full"
+                    "relative flex flex-col overflow-hidden border border-border/70 bg-card/85 backdrop-blur-md hover:border-amber-500/35 dark:hover:border-amber-300/30 hover:shadow-[0_24px_60px_rgba(120,60,220,0.18)] h-full will-change-transform transition-colors duration-300"
                 }
             >
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                        background:
+                            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,196,92,0.16), transparent 42%)",
+                    }}
+                />
                 <div className="relative overflow-hidden h-55 bg-muted">
                     {/* Thumbnail - Shows immediately, stays blurred until video plays */}
                     {video && thumbnail && (
@@ -151,31 +185,46 @@ export function ProjectCard({ title, href, description, tags, link, image, video
                             alt={title}
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
-                            className="object-cover object-top"
+                            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                     )}
-                    {/* Link Icon */}
-                    <div className="absolute top-2 right-2 bg-black/20 text-white rounded-full p-1 z-20 sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity duration-300">
-                        <IconLink className="h-5 w-5" />
-                    </div>
+                    {/* Subtle bottom vignette for crisp title transition */}
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent z-10"
+                    />
+                    {/* Link Icon (only when project has a real destination) */}
+                    {hasLink && (
+                        <div className="absolute top-2.5 right-2.5 bg-black/35 backdrop-blur-sm text-white rounded-full p-1.5 z-20 sm:opacity-0 sm:group-hover:opacity-100 opacity-100 transition-opacity duration-300">
+                            <IconLink className="h-4 w-4" />
+                        </div>
+                    )}
+                    {/* Date / Type pill */}
+                    {(type || dates) && (
+                        <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-zinc-100 backdrop-blur-md">
+                            {type && <span>{type}</span>}
+                            {type && dates && <span className="text-amber-300/80">·</span>}
+                            {dates && <span className="text-zinc-300">{dates}</span>}
+                        </div>
+                    )}
                 </div>
-                <CardHeader className="px-2">
+                <CardHeader className="px-4 pt-3 pb-1">
                     <div className="space-y-1">
-                        <CardTitle className="mt-2 text-base">{title}</CardTitle>
+                        <CardTitle className="mt-1 text-base tracking-tight">{title}</CardTitle>
                         <div className="hidden text-xs underline print:visible">
                             {link?.replace("https://", "").replace("www.", "").replace("/", "")}
                         </div>
-                        <div className="prose max-w-full text-pretty text-sm mt-2 text-muted-foreground dark:prose-invert">
+                        <div className="prose max-w-full text-pretty text-sm mt-1.5 text-muted-foreground dark:prose-invert">
                             {description}
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="mt-2 flex flex-col px-2">
+                <CardContent className="mt-auto flex flex-col px-4 pt-2">
                     {tags && tags.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-2">
+                        <div className="mt-2 flex flex-wrap gap-1.5">
                             {tags?.map((tag) => (
                                 <Badge
-                                    className="px-1 py-0.5 text-[12px]"
+                                    className="px-2 py-0.5 text-[11px] font-medium"
                                     variant="secondary"
                                     key={tag}
                                 >
@@ -185,7 +234,7 @@ export function ProjectCard({ title, href, description, tags, link, image, video
                         </div>
                     )}
                 </CardContent>
-                <CardFooter className="px-2 pb-2">
+                <CardFooter className="px-4 pb-3 pt-1">
                     {links && links.length > 0 && (
                         <div className="flex flex-row flex-wrap items-start gap-1">
                             {links?.map((link, idx) => (
@@ -200,6 +249,15 @@ export function ProjectCard({ title, href, description, tags, link, image, video
                     )}
                 </CardFooter>
             </Card>
-        </Link>
     );
+
+    if (hasLink) {
+        return (
+            <Link href={href!} className="block h-full group">
+                {cardBody}
+            </Link>
+        );
+    }
+
+    return <div className="block h-full group">{cardBody}</div>;
 }
