@@ -157,32 +157,31 @@ export const data = {
     "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3FqaHAwa2d1ZHB4ZTIwMXlka2FrNGNrbHRlamJxZ3AzbXVzdHpqMCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/UmbybxMJ3sRvKBV5qw/giphy.gif",
   ],
 
-  tools : [
-    {
-      name: "Python",
-      icon: "python",
-      themeDependent: false,
-    },
-    {
-      name: "SQL",
-      icon: "sql",
-      themeDependent: false,
-    },
-    {
-      name: "React",
-      icon: "react",
-      themeDependent: false,
-    },
-    {
-      name: "NextJS",
-      icon: "nextjs",
-      themeDependent: true,
-    },
-    {
-      name: "NodeJS",
-      icon: "nodejs",
-      themeDependent: false,
-    },
+  tools: [
+    { name: "Python", icon: "python", themeDependent: false },
+    { name: "TypeScript", icon: "typescript", themeDependent: false },
+    { name: "JavaScript", icon: "javascript", themeDependent: false },
+    { name: "React", icon: "react", themeDependent: false },
+    { name: "Next.js", icon: "nextjs", themeDependent: true },
+    { name: "Node.js", icon: "nodejs", themeDependent: false },
+    { name: "Tailwind CSS", icon: "tailwind", themeDependent: false },
+    { name: "SQL", icon: "sql", themeDependent: false },
+    { name: "MongoDB", icon: "mongodb", themeDependent: false },
+    { name: "Express", icon: "express", themeDependent: false },
+    { name: "Docker", icon: "docker", themeDependent: false },
+    { name: "Git", icon: "git", themeDependent: false },
+    { name: "GitHub", icon: "github", themeDependent: true },
+    { name: "C++", icon: "cpp", themeDependent: false },
+    { name: "C", icon: "c", themeDependent: false },
+    { name: "Rust", icon: "rust", themeDependent: true },
+    { name: "HTML", icon: "html", themeDependent: false },
+    { name: "CSS", icon: "css", themeDependent: false },
+    { name: "Azure", icon: "azure", themeDependent: false },
+    { name: "Figma", icon: "figma", themeDependent: false },
+    { name: "VS Code", icon: "vscode", themeDependent: false },
+    { name: "React Native", icon: "reactnative", themeDependent: false },
+    { name: "Expo", icon: "expo", themeDependent: true },
+    { name: "Tauri", icon: "tauri", themeDependent: false },
   ],
   sunsets: [
     {

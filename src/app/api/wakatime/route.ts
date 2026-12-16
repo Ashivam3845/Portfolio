@@ -4,10 +4,7 @@ export async function GET() {
   const apiKey = process.env.WAKATIME_API_KEY;
 
   if (!apiKey) {
-    return NextResponse.json(
-      { error: 'WakaTime API key not configured' },
-      { status: 500 }
-    );
+    return NextResponse.json({ configured: false, totalHours: 0 });
   }
 
   try {

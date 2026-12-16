@@ -32,6 +32,11 @@ export function useSpotify(): SpotifyData {
 
         const data = await response.json();
 
+        if (data?.configured === false) {
+          setError(null);
+          return;
+        }
+
         // Only update track if we got valid data
         if (data && !data.error) {
           setTrack(data);

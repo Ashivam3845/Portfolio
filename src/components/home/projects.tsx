@@ -22,7 +22,7 @@ export default function Projects() {
             <SectionHeading icon={<IconBrush className={headingIconClass} />}>
                 Projects
             </SectionHeading>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mx-auto">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 w-full">
                 {data.projects.map((item, index) => (
                     <BlurFade
                         key={item.title}

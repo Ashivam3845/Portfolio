@@ -24,6 +24,12 @@ export function useWakaTime(): WakaTimeData {
 
         const data = await response.json();
 
+        if (data?.configured === false) {
+          setTotalHours(BASE_HOURS);
+          setError(null);
+          return;
+        }
+
         // Add WakaTime hours to base hours
         const combinedHours = BASE_HOURS + (data.totalHours || 0);
         setTotalHours(combinedHours);

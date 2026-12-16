@@ -65,7 +65,7 @@ export default function Dashboard() {
         <GridItem
           area="location"
           icon={<IconMapPin className={dashboardIconClass} />}
-          title="Boston, MA → Menlo Park, CA"
+          title="Haryana, India → Bangalore, India"
           transitionDuration="100ms"
           cursorEmoji="✈️"
         >
@@ -481,7 +481,7 @@ const ToolsMarquee = () => {
     return null;
   }
 
-  const currentTheme = theme || resolvedTheme || "dark";
+  const currentTheme = resolvedTheme || theme || "dark";
 
   const processedToolsData = data.tools.map(({ name, icon, themeDependent }) => ({
     name,
@@ -491,7 +491,7 @@ const ToolsMarquee = () => {
     <div className="relative overflow-hidden">
       <div className="fade-mask-left transition-all duration-400" />
       <div className="fade-mask-right transition-all duration-400" />
-      <Marquee pauseOnHover className="[--duration:20s]">
+      <Marquee pauseOnHover className="[--duration:36s] [--gap:1.5rem]">
         <div className="flex items-center gap-6">
           {processedToolsData.map(({ name, icon }) => (
             <Tool key={name} name={name} icon={icon} />

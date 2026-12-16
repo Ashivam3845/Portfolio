@@ -5,13 +5,12 @@ import { useMotionValue, useSpring } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
 import { useTheme } from "next-themes";
 
-
 import { cn } from "@/lib/utils";
 
-const MOVEMENT_DAMPING = 1400;
+const DRAG_SENSITIVITY = 180;
 
-const BOSTON = { lat: 42.3601, lng: -71.0589 };
-const MENLO = { lat: 37.453, lng: -122.1817 };
+const HARYANA = { lat: 29.0588, lng: 76.0856 };
+const BANGALORE = { lat: 12.9716, lng: 77.5946 };
 const AMBER = "rgb(245, 158, 11)";
 const GREEN = "rgb(34, 197, 94)";
 
@@ -41,42 +40,66 @@ export function Globe({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
-  const pointerInteracting = useRef<number | null>(null);
-  const pointerInteractionMovement = useRef(0);
+  const pointerInteracting = useRef<{ x: number; y: number } | null>(null);
   const { resolvedTheme } = useTheme();
 
-
-  const r = useMotionValue(0);
-  const rs = useSpring(r, {
+  const phiMotion = useMotionValue(0);
+  const phiSpring = useSpring(phiMotion, {
     mass: 1,
-    damping: 50,
-    stiffness: 500,
+    damping: 38,
+    stiffness: 320,
   });
 
-  const globeConfig = useMemo(() => ({
-    ...config,
-    dark: resolvedTheme === "dark" ? 1 : 0,
-    baseColor: (resolvedTheme === "dark" ? [0.8, 0.9, 1.2] : [1, 1, 1]) as [number, number, number],
-  }), [config, resolvedTheme]);
+  const thetaMotion = useMotionValue(config.theta ?? 0.4);
+  const thetaSpring = useSpring(thetaMotion, {
+    mass: 1,
+    damping: 38,
+    stiffness: 320,
+  });
 
-  const updatePointerInteraction = (value: number | null) => {
-    pointerInteracting.current = value;
-  };
-
-  const updateMovement = (clientX: number) => {
-    if (pointerInteracting.current !== null) {
-      const delta = clientX - pointerInteracting.current;
-      pointerInteractionMovement.current = delta;
-      r.set(r.get() + delta / MOVEMENT_DAMPING);
-    }
-  };
+  const globeConfig = useMemo(
+    () => ({
+      ...config,
+      dark: resolvedTheme === "dark" ? 1 : 0,
+      baseColor: (resolvedTheme === "dark"
+        ? [0.8, 0.9, 1.2]
+        : [1, 1, 1]) as [number, number, number],
+    }),
+    [config, resolvedTheme],
+  );
 
   useEffect(() => {
-    let phi = 0;
+    const onPointerMove = (e: PointerEvent) => {
+      if (!pointerInteracting.current) return;
+      const dx = e.clientX - pointerInteracting.current.x;
+      const dy = e.clientY - pointerInteracting.current.y;
+      pointerInteracting.current = { x: e.clientX, y: e.clientY };
+      phiMotion.set(phiMotion.get() + dx / DRAG_SENSITIVITY);
+      thetaMotion.set(thetaMotion.get() + dy / DRAG_SENSITIVITY);
+    };
+
+    const onPointerUp = () => {
+      pointerInteracting.current = null;
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+    };
+  }, [phiMotion, thetaMotion]);
+
+  useEffect(() => {
+    // Start rotated toward India (~77°E) so the Haryana -> Bangalore arc is visible immediately.
+    let phi = 3.37;
     let width = 0;
-    let currentPhi = 0;
+    let currentPhi = phi;
+    let currentTheta = globeConfig.theta ?? 0.4;
     let overlayAnimId = 0;
-    const theta = globeConfig.theta ?? 0.4;
     const isDark = resolvedTheme === "dark";
 
     const onResize = () => {
@@ -94,14 +117,18 @@ export function Globe({
       height: width * 2,
       onRender: (state) => {
         if (!pointerInteracting.current) phi += 0.005;
-        state.phi = phi + rs.get();
+        state.phi = phi + phiSpring.get();
+        state.theta = thetaSpring.get();
         state.width = width * 2;
         state.height = width * 2;
         currentPhi = state.phi;
+        currentTheta = state.theta;
       },
     } as COBEOptions);
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0);
+    setTimeout(() => {
+      if (canvasRef.current) canvasRef.current.style.opacity = "1";
+    }, 0);
 
     // Precompute great-circle arc points (unrotated, lifted above sphere).
     // Uses cobe's coordinate convention (lng=0 sits on the +X axis).
@@ -116,8 +143,8 @@ export function Globe({
       };
     };
 
-    const v1 = toVec(BOSTON.lat, BOSTON.lng);
-    const v2 = toVec(MENLO.lat, MENLO.lng);
+    const v1 = toVec(HARYANA.lat, HARYANA.lng);
+    const v2 = toVec(BANGALORE.lat, BANGALORE.lng);
     const dotProd = v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
     const omega = Math.acos(Math.max(-1, Math.min(1, dotProd)));
     const sinOmega = Math.sin(omega);
@@ -137,11 +164,15 @@ export function Globe({
     }
 
     // Matches cobe's rotation: M_theta * M_phi (rotate around Y by phi, then X by theta).
-    const project = (p: { x: number; y: number; z: number }, phiRot: number) => {
+    const project = (
+      p: { x: number; y: number; z: number },
+      phiRot: number,
+      thetaRot: number,
+    ) => {
       const cosP = Math.cos(phiRot);
       const sinP = Math.sin(phiRot);
-      const cosT = Math.cos(theta);
-      const sinT = Math.sin(theta);
+      const cosT = Math.cos(thetaRot);
+      const sinT = Math.sin(thetaRot);
       const x1 = cosP * p.x + sinP * p.z;
       const y1 = p.y;
       const z1 = -sinP * p.x + cosP * p.z;
@@ -179,7 +210,7 @@ export function Globe({
       const radius = (W / 2) * 0.8;
 
       const projected = arcPoints.map((p) => {
-        const pr = project(p, currentPhi);
+        const pr = project(p, currentPhi, currentTheta);
         return {
           sx: cx + pr.x * radius,
           sy: cy - pr.y * radius,
@@ -196,7 +227,7 @@ export function Globe({
         const b = projected[i + 1];
         const zAvg = (a.z + b.z) / 2;
         if (zAvg < -0.05) continue;
-        const alpha = Math.max(0, Math.min(0.6, (zAvg + 0.05) / 0.6 * 0.6));
+        const alpha = Math.max(0, Math.min(0.6, ((zAvg + 0.05) / 0.6) * 0.6));
         ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
@@ -204,7 +235,7 @@ export function Globe({
         ctx.stroke();
       }
 
-      // Beam: bright moving segment along the arc (Boston → Menlo)
+      // Beam: bright moving segment along the arc (Haryana → Bangalore)
       // Cycle includes a pause after each pass.
       beamProgress = (beamProgress + 0.0055) % 1.35;
       if (beamProgress <= 1) {
@@ -212,7 +243,10 @@ export function Globe({
         for (let i = 0; i < trailLength; i++) {
           const t = beamProgress - i * 0.018;
           if (t < 0 || t > 1) continue;
-          const idx = Math.min(projected.length - 1, Math.floor(t * (projected.length - 1)));
+          const idx = Math.min(
+            projected.length - 1,
+            Math.floor(t * (projected.length - 1)),
+          );
           const p = projected[idx];
           if (p.z < -0.05) continue;
           const fade = 1 - i / trailLength;
@@ -225,9 +259,9 @@ export function Globe({
         }
       }
 
-      // City dots: amber Boston, green Menlo
+      // City dots: amber Haryana, green Bangalore
       const drawDot = (lat: number, lng: number, color: string) => {
-        const pr = project(toVec(lat, lng), currentPhi);
+        const pr = project(toVec(lat, lng), currentPhi, currentTheta);
         if (pr.z < -0.02) return;
         const sx = cx + pr.x * radius;
         const sy = cy - pr.y * radius;
@@ -250,8 +284,8 @@ export function Globe({
         ctx.globalAlpha = 1;
       };
 
-      drawDot(BOSTON.lat, BOSTON.lng, AMBER);
-      drawDot(MENLO.lat, MENLO.lng, GREEN);
+      drawDot(HARYANA.lat, HARYANA.lng, AMBER);
+      drawDot(BANGALORE.lat, BANGALORE.lng, GREEN);
 
       overlayAnimId = requestAnimationFrame(drawOverlay);
     };
@@ -263,7 +297,7 @@ export function Globe({
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
-  }, [rs, globeConfig, resolvedTheme]);
+  }, [phiSpring, thetaSpring, globeConfig, resolvedTheme]);
 
   return (
     <div
@@ -274,19 +308,12 @@ export function Globe({
     >
       <canvas
         className={cn(
-          "size-full opacity-0 transition-opacity duration-500 [contain:layout_paint_size]",
+          "size-full touch-none select-none opacity-0 transition-opacity duration-500 [contain:layout_paint_size]",
         )}
         ref={canvasRef}
         onPointerDown={(e) => {
-          pointerInteracting.current = e.clientX;
-          updatePointerInteraction(e.clientX);
+          pointerInteracting.current = { x: e.clientX, y: e.clientY };
         }}
-        onPointerUp={() => updatePointerInteraction(null)}
-        onPointerOut={() => updatePointerInteraction(null)}
-        onMouseMove={(e) => updateMovement(e.clientX)}
-        onTouchMove={(e) =>
-          e.touches[0] && updateMovement(e.touches[0].clientX)
-        }
       />
       <canvas
         ref={overlayRef}

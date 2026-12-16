@@ -68,7 +68,7 @@ export default function Earth({ photos }: { photos: SunsetPhoto[] }) {
                 I like the earth
             </SectionHeading>
 
-            <p className="-mt-4 mb-8 text-center text-sm text-muted-foreground">
+            <p className="-mt-4 mb-8 text-left text-sm text-muted-foreground">
                 Places that made me stop and take a picture.
             </p>
 

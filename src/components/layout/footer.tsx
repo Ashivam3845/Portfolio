@@ -61,7 +61,7 @@ export const Footer = () => {
 
     return (
         <footer className="relative w-full bg-background text-secondary-foreground overflow-hidden">
-            <div className="relative z-10 mx-auto flex max-w-5xl flex-col px-4 pt-20 sm:pt-28">
+            <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-6 sm:px-10 lg:px-12 pt-20 sm:pt-28">
                 {/* CTA */}
                 <div className="flex flex-col items-center justify-center mb-16 sm:mb-24">
                     <h2 className="mx-16 sm:mx-none text-center text-pretty text-3xl sm:text-4xl font-bold mb-8">

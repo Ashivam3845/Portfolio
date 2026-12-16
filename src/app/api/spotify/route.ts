@@ -36,10 +36,7 @@ async function getRecentlyPlayed() {
 
 export async function GET() {
   if (!client_id || !client_secret || !refresh_token) {
-    return NextResponse.json(
-      { error: 'Spotify credentials not configured' },
-      { status: 500 }
-    );
+    return NextResponse.json({ configured: false });
   }
 
   try {

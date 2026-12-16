@@ -27,11 +27,11 @@ interface GitHubResponse {
 export async function GET() {
   // Validate environment variables
   if (!GITHUB_TOKEN || !GITHUB_USERNAME) {
-    console.error('Missing GitHub credentials');
-    return NextResponse.json(
-      { error: 'GitHub credentials not configured' },
-      { status: 500 }
-    );
+    return NextResponse.json({
+      configured: false,
+      contributions: [],
+      totalContributions: 0,
+    });
   }
 
   try {

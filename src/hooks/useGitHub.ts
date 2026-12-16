@@ -36,6 +36,11 @@ export function useGitHub(): UseGitHubReturn {
 
         const result = await response.json();
 
+        if (result?.configured === false) {
+          setError(null);
+          return;
+        }
+
         if (result && !result.error) {
           setData(result);
           setError(null);
