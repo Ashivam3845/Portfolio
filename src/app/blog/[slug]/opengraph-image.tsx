@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/blog";
+import { SITE_HOST, SITE_NAME } from "@/lib/site";
+
+export const dynamicParams = false;
 
 export const alt = "Blog post";
 export const size = { width: 1200, height: 630 };
@@ -58,7 +61,7 @@ export default async function OGImage({ params }: Props) {
                                 boxShadow: "0 0 14px #22c55e",
                             }}
                         />
-                        shivypatel.com / blog
+                        {SITE_HOST} / blog
                     </div>
                     <div style={{ display: "flex", gap: "20px" }}>
                         {date && <span>{date}</span>}
@@ -115,10 +118,10 @@ export default async function OGImage({ params }: Props) {
                     }}
                 >
                     <span style={{ color: "#fafafa", fontWeight: 600 }}>
-                        Shivam Patel
+                        {SITE_NAME}
                     </span>
                     <span>·</span>
-                    <span>Software Engineer</span>
+                    <span>AI &amp; Software Engineer</span>
                 </div>
             </div>
         ),

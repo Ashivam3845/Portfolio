@@ -1,63 +1,69 @@
 import { getAllPosts } from "@/lib/blog";
+import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://shivypatel.com";
-const SITE_TITLE = "Shivam Patel";
 const SITE_DESCRIPTION =
-    "Thoughts on software engineering, design, and things I find interesting.";
-const AUTHOR_EMAIL = "shivypat02@gmail.com";
-const AUTHOR_NAME = "Shivam Patel";
+  "Thoughts on AI engineering, scalable software systems, design, and projects.";
 
 function escapeXml(s: string): string {
-    return s
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
+  return s
+    // Strip ASCII control characters invalid in XML 1.0
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function toSafeUtcDate(rawDate: string | undefined): string {
+  if (!rawDate) return new Date().toUTCString();
+  const parsed = new Date(rawDate);
+  return Number.isNaN(parsed.getTime())
+    ? new Date().toUTCString()
+    : parsed.toUTCString();
 }
 
 export async function GET() {
-    const posts = getAllPosts();
-    const lastBuild = posts[0]?.date
-        ? new Date(posts[0].date).toUTCString()
-        : new Date().toUTCString();
+  const posts = getAllPosts();
+  const lastBuild = toSafeUtcDate(posts[0]?.date);
 
-    const items = posts
-        .map((post) => {
-            const url = `${SITE_URL}/blog/${post.slug}`;
-            const pubDate = new Date(post.date).toUTCString();
-            const categories = post.tags
-                .map((t) => `    <category>${escapeXml(t)}</category>`)
-                .join("\n");
-            return `  <item>
+  const items = posts
+    .map((post) => {
+      const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
+      const pubDate = toSafeUtcDate(post.date);
+      const tags = Array.isArray(post.tags) ? post.tags : [];
+      const categories = tags
+        .map((t) => `    <category>${escapeXml(String(t))}</category>`)
+        .join("\n");
+      return `  <item>
     <title>${escapeXml(post.title)}</title>
-    <link>${url}</link>
-    <guid isPermaLink="true">${url}</guid>
+    <link>${escapeXml(url)}</link>
+    <guid isPermaLink="true">${escapeXml(url)}</guid>
     <pubDate>${pubDate}</pubDate>
     <description>${escapeXml(post.description)}</description>
 ${categories}
   </item>`;
-        })
-        .join("\n");
+    })
+    .join("\n");
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>${escapeXml(SITE_TITLE)}</title>
-  <link>${SITE_URL}</link>
+  <title>${escapeXml(SITE_NAME)}</title>
+  <link>${escapeXml(SITE_URL)}</link>
   <description>${escapeXml(SITE_DESCRIPTION)}</description>
   <language>en-us</language>
   <lastBuildDate>${lastBuild}</lastBuildDate>
-  <managingEditor>${AUTHOR_EMAIL} (${AUTHOR_NAME})</managingEditor>
-  <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+  <managingEditor>${escapeXml(`${SITE_EMAIL} (${SITE_NAME})`)}</managingEditor>
+  <atom:link href="${escapeXml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />
 ${items}
 </channel>
 </rss>`;
 
-    return new Response(xml, {
-        headers: {
-            "Content-Type": "application/rss+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600, s-maxage=3600",
-        },
-    });
+  return new Response(xml, {
+    headers: {
+      "Content-Type": "application/rss+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+    },
+  });
 }

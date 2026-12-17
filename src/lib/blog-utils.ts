@@ -5,18 +5,16 @@
 import GithubSlugger from "github-slugger";
 
 export interface Heading {
-    level: number;
-    text: string;
-    slug: string;
+  level: number;
+  text: string;
+  slug: string;
 }
 
-// Matches rehype-slug's algorithm so TOC link targets line up with the IDs
-// rehype-slug injects into the rendered HTML.
-const slugger = new GithubSlugger();
+export function createSlugger() {
+  return new GithubSlugger();
+}
 
 export function slugify(text: string): string {
-    // Reset between calls because we don't want cross-post uniqueness counters.
-    // Within a single post, heading uniqueness is the caller's responsibility.
-    slugger.reset();
-    return slugger.slug(text);
+  const slugger = new GithubSlugger();
+  return slugger.slug(text);
 }

@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { CommandPalette } from "@/components/command-palette/command-palette";
 import { getAllPosts } from "@/lib/blog";
 import { ViewTransitions } from "next-view-transitions";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,29 +36,28 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shivypatel.com"),
-  title: "Shivam Aggarwal | AI & Software Engineer",
-  description: "Portfolio of Shivam Aggarwal, an award-winning Computer Science Engineer specializing in AI, Machine Learning, and full-stack development.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: [
-      { url: "/logo/logo.svg", type: "image/svg+xml" },       
+      { url: "/logo/logo.svg", type: "image/svg+xml" },
       { url: "/favicon-196.png", sizes: "32x32", type: "image/png" },
-      // { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon.ico" },
     ],
     apple: [{ url: "/apple-icon-180.png", sizes: "180x180" }],
   },
   openGraph: {
     type: "website",
-    url: "https://shivypatel.com",
-    title: "Shivam Aggarwal | AI & Software Engineer",
-    description: "Portfolio of Shivam Aggarwal, an award-winning Computer Science Engineer specializing in AI, Machine Learning, and full-stack development.",
-    siteName: "Shivam Aggarwal",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivam Aggarwal | AI & Software Engineer",
-    description: "Portfolio of Shivam Aggarwal, an award-winning Computer Science Engineer specializing in AI, Machine Learning, and full-stack development.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   alternates: {
     types: {
@@ -97,7 +97,6 @@ export default function RootLayout({
               height={0}
               className="z-1 blur-lg absolute max-w-5xl top-0 left-1/2 transform -translate-x-1/2 -translate-y-5/9 w-full pointer-events-none select-none"
               aria-hidden="true"
-              priority
             />
             {children}
             <Footer />

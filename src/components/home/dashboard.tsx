@@ -26,6 +26,7 @@ import { GitHubHeatmap } from "./github-heatmap";
 import { SoundWave } from "@/components/ui/sound-wave";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
+import { safeExternalUrl } from "@/lib/safe-url";
 
 
 export default function Dashboard() {
@@ -69,7 +70,7 @@ export default function Dashboard() {
           transitionDuration="100ms"
           cursorEmoji="✈️"
         >
-          <div className="min-h-[160px] md:min-h-0">
+          <div className="relative flex min-h-[250px] sm:min-h-[280px] lg:min-h-[220px] items-center justify-center">
             <Globe />
           </div>
         </GridItem>
@@ -291,7 +292,6 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
       style={{
         gridArea: area,
         transitionDuration,
-        ...(cursorEmoji ? { cursor: "none" } : {}),
       }}
     >
       <div className="relative mx-auto h-full rounded-xl border p-2 md:rounded-2xl md:p-2">
@@ -359,25 +359,28 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
 
 const ContactMe = () => {
   return (
-    <div className="flex flex-col gap-4 sm:p-4">
-      {data.contact.map(({ href, label, icon, aria }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={aria}
-          className="flex items-center gap-2 group"
-        >
-          {React.cloneElement(icon, {
-            className:
-              "h-5 w-5 text-muted-foreground transition-all group-hover:animate-wiggle group-hover:scale-125 group-hover:text-primary",
-          })}
-          <span className="text-muted-foreground transition-all group-hover:text-primary group-hover:font-bold">
-            {label}
-          </span>
-        </a>
-      ))}
+    <div className="flex flex-col gap-3 sm:gap-4 sm:p-4">
+      {data.contact.map(({ href, label, icon, aria }) => {
+        const isExternal = href.startsWith("http");
+        return (
+          <a
+            key={label}
+            href={safeExternalUrl(href)}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            aria-label={aria}
+            className="flex items-center gap-2 group"
+          >
+            {React.cloneElement(icon, {
+              className:
+                "h-5 w-5 text-muted-foreground transition-all group-hover:animate-wiggle group-hover:scale-125 group-hover:text-primary",
+            })}
+            <span className="text-muted-foreground transition-all group-hover:text-primary group-hover:font-bold">
+              {label}
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 };
@@ -411,15 +414,23 @@ const LastPlayed = ({ track }: LastPlayedProps) => {
     return () => clearTimeout(timer);
   }, []);
 
+  const songHref = safeExternalUrl(displayTrack.songUrl, ["open.spotify.com"]);
+  const albumSrc = safeExternalUrl(
+    displayTrack.albumImageUrl,
+    ["i.scdn.co"],
+    "/album-cover.jpeg",
+  );
+  const hasSongLink = songHref !== "#";
+
   return (
     <a
-      href={displayTrack.songUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={songHref}
+      target={hasSongLink ? "_blank" : undefined}
+      rel={hasSongLink ? "noopener noreferrer" : undefined}
       className="flex flex-row items-center gap-2 w-full overflow-hidden group"
     >
       <Image
-        src={displayTrack.albumImageUrl}
+        src={albumSrc}
         alt={`${displayTrack.title} album cover`}
         width={48}
         height={48}

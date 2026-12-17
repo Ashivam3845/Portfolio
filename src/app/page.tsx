@@ -27,10 +27,10 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen w-full">
-      <section id="hero">
+      <section id="hero" className="w-full overflow-x-clip">
         <Hero />
       </section>
-      <div className="mx-auto flex max-w-7xl flex-col space-y-14 sm:space-y-28 px-6 sm:px-10 lg:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col space-y-14 sm:space-y-28 px-4 sm:px-10 lg:px-12">
         <BlurFade delay={BLUR_FADE_DELAY * 2} inView>
           <section id="dashboard" className="scroll-mt-24">
             <Dashboard />

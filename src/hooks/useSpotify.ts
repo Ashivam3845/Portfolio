@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface SpotifyTrack {
   title: string;
@@ -20,14 +20,16 @@ export function useSpotify(): SpotifyData {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchSpotifyData() {
       try {
-        const response = await fetch('/api/spotify', {
-          cache: 'no-store',
+        const response = await fetch("/api/spotify", {
+          signal: controller.signal,
         });
 
         if (!response.ok) {
-          throw new Error('Failed to fetch Spotify data');
+          throw new Error("Failed to fetch Spotify data");
         }
 
         const data = await response.json();
@@ -37,23 +39,24 @@ export function useSpotify(): SpotifyData {
           return;
         }
 
-        // Only update track if we got valid data
         if (data && !data.error) {
           setTrack(data);
           setError(null);
         } else {
-          throw new Error(data.error || 'Invalid data received');
+          throw new Error(data.error || "Invalid data received");
         }
       } catch (err) {
-        console.error('Spotify fetch error:', err);
-        setError(err instanceof Error ? err.message : 'Unknown error');
-        // Don't clear track on error - keep showing last successful data
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : "Unknown error");
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
     fetchSpotifyData();
+    return () => controller.abort();
   }, []);
 
   return { track, isLoading, error };

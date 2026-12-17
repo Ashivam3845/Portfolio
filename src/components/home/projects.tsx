@@ -14,7 +14,8 @@ import { BlurFade } from "../ui/blur-fade";
 import { data } from "../../data/data"
 import { IconBrush, IconLink } from "@tabler/icons-react";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
+import { safeExternalUrl } from "@/lib/safe-url";
 
 export default function Projects() {
     return (
@@ -22,7 +23,7 @@ export default function Projects() {
             <SectionHeading icon={<IconBrush className={headingIconClass} />}>
                 Projects
             </SectionHeading>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 w-full">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 w-full">
                 {data.projects.map((item, index) => (
                     <BlurFade
                         key={item.title}
@@ -78,7 +79,10 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
         const py = (e.clientY - rect.top) / rect.height;
         el.style.setProperty("--mx", `${px * 100}%`);
         el.style.setProperty("--my", `${py * 100}%`);
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !window.matchMedia("(pointer: fine)").matches
+        ) return;
         el.style.transition = "transform 80ms linear";
         el.style.transform = `perspective(900px) rotateX(${(py - 0.5) * -8}deg) rotateY(${(px - 0.5) * 10}deg) translateY(-4px)`;
     };
@@ -129,7 +133,9 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
         };
     }, []);
 
-    const hasLink = Boolean(href && href !== "#");
+    const safeHref = safeExternalUrl(href);
+    const hasLink = Boolean(safeHref && safeHref !== "#");
+    const hasSubLinks = Boolean(links && links.length > 0);
 
     const cardBody = (
             <Card
@@ -148,7 +154,7 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
                             "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,196,92,0.16), transparent 42%)",
                     }}
                 />
-                <div className="relative overflow-hidden h-55 bg-muted">
+                <div className="relative overflow-hidden h-48 sm:h-56 bg-muted">
                     {/* Thumbnail - Shows immediately, stays blurred until video plays */}
                     {video && thumbnail && (
                         <div className="absolute top-0 left-0 w-full h-full blur-sm scale-105">
@@ -158,7 +164,6 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
                                 fill
                                 sizes="(max-width: 768px) 100vw, 50vw"
                                 className="object-cover object-top"
-                                priority
                             />
                         </div>
                     )}
@@ -237,11 +242,16 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
                 <CardFooter className="px-4 pb-3 pt-1">
                     {links && links.length > 0 && (
                         <div className="flex flex-row flex-wrap items-start gap-1">
-                            {links?.map((link, idx) => (
-                                <Link href={link?.href} key={idx} target="_blank">
-                                    <Badge key={idx} className="flex gap-2 text-[12px]">
-                                        {link.icon}
-                                        {link.type}
+                            {links.map((itemLink, idx) => (
+                                <Link
+                                    href={safeExternalUrl(itemLink?.href)}
+                                    key={idx}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <Badge className="flex gap-2 text-[12px]">
+                                        {itemLink.icon}
+                                        {itemLink.type}
                                     </Badge>
                                 </Link>
                             ))}
@@ -251,9 +261,15 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
             </Card>
     );
 
-    if (hasLink) {
+    if (hasLink && !hasSubLinks) {
+        const isExternal = safeHref.startsWith("http");
         return (
-            <Link href={href!} className="block h-full group">
+            <Link
+                href={safeHref}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className="block h-full group"
+            >
                 {cardBody}
             </Link>
         );

@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { useState } from "react";
 
 function CopyButton({ getText }: { getText: () => string }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   return (
     <button
@@ -16,7 +22,8 @@ function CopyButton({ getText }: { getText: () => string }) {
         try {
           await navigator.clipboard.writeText(getText());
           setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
+          if (timerRef.current) clearTimeout(timerRef.current);
+          timerRef.current = setTimeout(() => setCopied(false), 1500);
         } catch {
           // Clipboard API can fail in insecure contexts; silently no-op.
         }
@@ -32,12 +39,11 @@ function CopyButton({ getText }: { getText: () => string }) {
   );
 }
 
-/*
- * Mounts a CopyButton inside every <pre> rendered from blog markdown. The
- * article HTML comes from dangerouslySetInnerHTML so we can't render buttons
- * inline; we attach them post-hoc by scanning the container after paint.
- */
-export function CopyCodeButtons({ containerSelector }: { containerSelector: string }) {
+export function CopyCodeButtons({
+  containerSelector,
+}: {
+  containerSelector: string;
+}) {
   useEffect(() => {
     const container = document.querySelector(containerSelector);
     if (!container) return;
@@ -51,14 +57,14 @@ export function CopyCodeButtons({ containerSelector }: { containerSelector: stri
       pre.appendChild(mount);
       const root = createRoot(mount);
       root.render(
-        <CopyButton getText={() => pre.querySelector("code")?.textContent ?? ""} />
+        <CopyButton
+          getText={() => pre.querySelector("code")?.textContent ?? ""}
+        />,
       );
       roots.push(root);
     }
 
     return () => {
-      // Defer unmount to escape React's render phase; otherwise React 19
-      // logs a warning about unmounting synchronously during commit.
       queueMicrotask(() => roots.forEach((r) => r.unmount()));
     };
   }, [containerSelector]);

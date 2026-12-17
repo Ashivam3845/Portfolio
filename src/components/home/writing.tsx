@@ -35,8 +35,8 @@ export default function Writing({ posts }: { posts: HomeWritingPost[] }) {
                         { month: "short", day: "numeric", year: "numeric" },
                     );
                     return (
-                        <BlurFade key={post.slug} delay={0.05 + idx * 0.05}>
-                            <li className="sm:h-full">
+                        <li key={post.slug} className="sm:h-full">
+                            <BlurFade delay={0.05 + idx * 0.05} className="h-full">
                                 <TransitionLink
                                     href={`/blog/${post.slug}`}
                                     className="group flex items-start gap-4 sm:flex-col sm:items-stretch sm:gap-3 sm:h-full"
@@ -78,8 +78,8 @@ export default function Writing({ posts }: { posts: HomeWritingPost[] }) {
                                         </time>
                                     </div>
                                 </TransitionLink>
-                            </li>
-                        </BlurFade>
+                            </BlurFade>
+                        </li>
                     );
                 })}
             </ul>

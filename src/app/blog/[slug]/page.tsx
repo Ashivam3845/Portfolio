@@ -7,7 +7,10 @@ import { TableOfContents } from "@/components/blog/table-of-contents";
 import { CopyCodeButtons } from "@/components/blog/copy-code-buttons";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { IconArrowLeft, IconCalendar, IconClock } from "@tabler/icons-react";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
+
+export const dynamicParams = false;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -22,12 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  const postUrl = `${SITE_URL}/blog/${slug}`;
   return {
-    title: `${post.title} — Shivam Patel`,
+    title: `${post.title} — ${SITE_NAME}`,
     description: post.description,
+    alternates: {
+      canonical: postUrl,
+    },
     openGraph: {
       type: "article",
-      url: `https://shivypatel.com/blog/${slug}`,
+      url: postUrl,
       title: post.title,
       description: post.description,
       publishedTime: post.date,
