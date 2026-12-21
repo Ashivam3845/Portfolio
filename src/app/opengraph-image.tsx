@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOST, SITE_NAME } from "@/lib/site";
 
-export const alt = "Shivam Aggarwal — AI & Software Engineer";
+export const alt = `${SITE_NAME} — AI & Software Engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +40,7 @@ export default async function OGImage() {
                             boxShadow: "0 0 16px #22c55e",
                         }}
                     />
-                    github.com/Ashivam3845
+                    {SITE_HOST}
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -55,7 +56,7 @@ export default async function OGImage() {
                             color: "transparent",
                         }}
                     >
-                        Shivam Aggarwal
+                        {SITE_NAME}
                     </div>
                     <div
                         style={{

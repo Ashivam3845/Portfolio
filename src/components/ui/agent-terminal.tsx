@@ -239,7 +239,7 @@ export function AgentTerminal() {
     const py = (e.clientY - rect.top) / rect.height;
     el.style.setProperty("--mx", `${px * 100}%`);
     el.style.setProperty("--my", `${py * 100}%`);
-    if (reducedMotion) return;
+    if (reducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
     el.style.transition = "transform 90ms linear";
     el.style.transform = `perspective(1000px) rotateX(${(py - 0.5) * -7}deg) rotateY(${(px - 0.5) * 9}deg)`;
   };
@@ -261,7 +261,7 @@ export function AgentTerminal() {
   const isComplete = charCount >= fullLength;
 
   return (
-    <div className="relative mx-auto w-full max-w-[540px]">
+    <div className="relative mx-auto w-full min-w-0 max-w-[540px]">
       {/* Dark mode: amber + violet ambient aura behind glass window */}
       <div
         aria-hidden
@@ -303,14 +303,14 @@ export function AgentTerminal() {
         />
 
         {/* Window Top Chrome + File Tabs */}
-        <div className="relative z-10 flex items-center justify-between gap-3 border-b border-zinc-200/80 bg-zinc-50/90 px-4 py-3 dark:border-white/10 dark:bg-transparent">
-          <div className="flex items-center gap-1.5 shrink-0" aria-hidden>
+        <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-3 border-b border-zinc-200/80 bg-zinc-50/90 px-3 sm:px-4 py-2.5 sm:py-3 dark:border-white/10 dark:bg-transparent">
+          <div className="hidden xs:flex sm:flex items-center gap-1.5 shrink-0" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/85" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/85" />
           </div>
 
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="flex min-w-0 items-center gap-1 overflow-x-auto no-scrollbar">
             {SNIPPETS.map((item, idx) => {
               const active = idx === activeIdx;
               return (
@@ -318,7 +318,7 @@ export function AgentTerminal() {
                   key={item.id}
                   type="button"
                   onClick={() => selectSnippet(idx)}
-                  className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`rounded-md px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
                     active
                       ? "bg-indigo-50 text-indigo-700 border border-indigo-200/90 font-medium dark:bg-amber-300/15 dark:text-amber-200 dark:border-amber-300/25 dark:font-normal"
                       : "text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200 border border-transparent"
@@ -332,7 +332,7 @@ export function AgentTerminal() {
         </div>
 
         {/* Code Body */}
-        <div className="relative z-10 min-h-[214px] px-4 py-4 font-mono text-xs leading-6 sm:px-5 sm:text-[13px] overflow-x-auto">
+        <div className="relative z-10 min-h-[192px] sm:min-h-[214px] px-3.5 py-3.5 font-mono text-[11px] leading-5 sm:px-5 sm:py-4 sm:text-[13px] sm:leading-6 overflow-x-auto">
           {snippet.lines.map((line, lineIdx) => {
             const lineLen = line.tokens.reduce((s, t) => s + t.text.length, 0);
             const showOnLine = Math.max(0, Math.min(lineLen, remaining));
@@ -346,7 +346,7 @@ export function AgentTerminal() {
             let left = showOnLine;
             return (
               <div key={lineIdx} className="flex items-baseline whitespace-pre">
-                <span className="mr-4 inline-block w-4 select-none text-right text-[11px] text-zinc-400 dark:text-zinc-600 tabular-nums">
+                <span className="mr-3 sm:mr-4 inline-block w-4 select-none text-right text-[10px] sm:text-[11px] text-zinc-400 dark:text-zinc-600 tabular-nums">
                   {String(lineIdx + 1).padStart(2, "0")}
                 </span>
                 <span>

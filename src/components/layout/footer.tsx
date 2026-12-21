@@ -10,8 +10,8 @@ import { useRouter } from "next/navigation";
 import { AnimatedLogo } from "@/components/ui/logo-animation";
 import { useGitHubStars } from "@/hooks/useGitHubStars";
 import { data } from "@/data/data";
-
-const FALLBACK_REPO_URL = "https://github.com/shivy02/portfolio-website";
+import { safeExternalUrl } from "@/lib/safe-url";
+import { GITHUB_REPO_URL } from "@/lib/site";
 
 export const Footer = () => {
     const [sent, setSent] = useState(false);
@@ -24,7 +24,7 @@ export const Footer = () => {
     const router = useRouter();
 
     const { data: starsData } = useGitHubStars();
-    const repoUrl = starsData?.url ?? FALLBACK_REPO_URL;
+    const repoUrl = safeExternalUrl(starsData?.url, ["github.com"], GITHUB_REPO_URL);
     const stars = starsData?.stars ?? 0;
 
     useEffect(() => {
@@ -61,7 +61,7 @@ export const Footer = () => {
 
     return (
         <footer className="relative w-full bg-background text-secondary-foreground overflow-hidden">
-            <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-6 sm:px-10 lg:px-12 pt-20 sm:pt-28">
+            <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-4 sm:px-10 lg:px-12 pt-16 sm:pt-28">
                 {/* CTA */}
                 <div className="flex flex-col items-center justify-center mb-16 sm:mb-24">
                     <h2 className="mx-16 sm:mx-none text-center text-pretty text-3xl sm:text-4xl font-bold mb-8">
@@ -220,7 +220,6 @@ export const Footer = () => {
                 height={900}
                 className="hidden dark:block absolute bottom-0 blur-md left-1/2 transform -translate-x-1/2 translate-y-3/5 w-auto z-0 pointer-events-none select-none"
                 aria-hidden="true"
-                priority
             />
         </footer>
     );

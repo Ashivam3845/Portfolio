@@ -25,9 +25,13 @@ export const TracingBeam = ({
   const [svgHeight, setSvgHeight] = useState(0);
 
   useEffect(() => {
-    if (contentRef.current) {
-      setSvgHeight(contentRef.current.offsetHeight);
-    }
+    const el = contentRef.current;
+    if (!el) return;
+    const updateHeight = () => setSvgHeight(el.offsetHeight);
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const y1 = useSpring(
@@ -50,7 +54,7 @@ export const TracingBeam = ({
       ref={ref}
       className={cn("relative mx-auto h-full w-full", className)}
     >
-      <div className="absolute top-8 -left-11 md:-left-12 lg:-left-16">
+      <div className="absolute top-6 left-0 sm:-left-10 md:-left-12 lg:-left-16">
         <motion.div
           transition={{
             duration: 0.2,
@@ -62,7 +66,7 @@ export const TracingBeam = ({
                 ? "none"
                 : "rgba(0, 0, 0, 0.24) 0px 3px 8px",
           }}
-          className="border-netural-200 ml-[30px] sm:ml-[31px] flex h-2.5 w-2.5 sm:h-2 sm:w-2 items-center justify-center rounded-full border shadow-sm"
+          className="border-netural-200 ml-[14px] sm:ml-[31px] flex h-2.5 w-2.5 sm:h-2 sm:w-2 items-center justify-center rounded-full border shadow-sm"
         >
           <motion.div
             transition={{
@@ -79,8 +83,8 @@ export const TracingBeam = ({
         <svg
           viewBox={`0 0 20 ${svgHeight}`}
           width="20"
-          height={svgHeight} // Set the SVG height
-          className="ml-4 block"
+          height={svgHeight}
+          className="ml-0 sm:ml-4 block"
           aria-hidden="true"
         >
           <motion.path
@@ -120,7 +124,7 @@ export const TracingBeam = ({
           </defs>
         </svg>
       </div>
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef} className="pl-7 sm:pl-0">{children}</div>
     </motion.div>
   );
 };

@@ -62,18 +62,14 @@ export default function Hero() {
   };
 
   return (
-    <div className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl items-center px-6 pb-16 pt-28 sm:px-10 sm:pt-32 lg:px-12">
+    <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-7xl items-center overflow-x-clip px-4 pb-12 pt-24 sm:px-10 sm:pb-16 sm:pt-32 lg:px-12">
       <TooltipProvider>
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+        <div className="grid w-full min-w-0 items-center gap-10 sm:gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           <div
-            className="relative z-10 will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px), 0)",
-            }}
+            className="relative z-10 min-w-0 lg:will-change-transform lg:[transform:translate3d(calc(var(--px,0)*-10px),calc(var(--py,0)*-8px),0)]"
           >
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="group relative h-9 w-9 overflow-hidden rounded-full border border-zinc-300/70 dark:border-white/15">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div className="group relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-zinc-300/70 dark:border-white/15">
                 <Image
                   src={profilePic}
                   alt="Shivam Aggarwal"
@@ -101,12 +97,12 @@ export default function Hero() {
                 </span>
                 {status}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-indigo-700/85 dark:text-amber-200/75">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.28em] text-indigo-700/85 dark:text-amber-200/75">
                 MLOps · AI Systems · Full-Stack
               </span>
             </div>
 
-            <h1 className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-[0.9] tracking-tight text-slate-950 sm:text-7xl lg:text-[5.5rem] dark:text-zinc-50">
+            <h1 className="mt-5 sm:mt-6 font-[family-name:var(--font-display)] text-[2.75rem] xs:text-5xl leading-[0.92] tracking-tight text-slate-950 sm:text-7xl lg:text-[5.5rem] dark:text-zinc-50">
               Shivam{" "}
               <span className="relative inline-block">
                 <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 bg-clip-text text-transparent dark:from-amber-200 dark:via-amber-50 dark:to-violet-300">
@@ -119,14 +115,14 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-300">
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-300">
               Computer Science undergraduate specializing in AI with hands-on
               experience in MLOps, ML pipelines, and scalable full-stack
               products. Smart India Hackathon winner and holder of three filed
               patents.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
               {FOCUS_DOMAINS.map((domain) => (
                 <span
                   key={domain}
@@ -137,14 +133,14 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 ref={ctaRef}
                 href="#projects"
                 onClick={(e) => scrollToSection(e, "projects")}
                 onMouseMove={handleCtaMove}
                 onMouseLeave={resetCta}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_20px_-6px_rgba(15,23,42,0.45)] transition-all hover:bg-indigo-700 hover:border-indigo-700 dark:border-amber-200/20 dark:bg-white/5 dark:text-zinc-100 dark:shadow-none dark:hover:bg-white/10 dark:hover:border-amber-200/35"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-slate-900 bg-slate-900 px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_8px_20px_-6px_rgba(15,23,42,0.45)] transition-all hover:bg-indigo-700 hover:border-indigo-700 dark:border-amber-200/20 dark:bg-white/5 dark:text-zinc-100 dark:shadow-none dark:hover:bg-white/10 dark:hover:border-amber-200/35"
               >
                 <span
                   aria-hidden
@@ -162,12 +158,12 @@ export default function Hero() {
               <a
                 href="#experience"
                 onClick={(e) => scrollToSection(e, "experience")}
-                className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:shadow-none dark:backdrop-blur-md dark:hover:border-amber-300/30 dark:hover:text-white"
+                className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:shadow-none dark:backdrop-blur-md dark:hover:border-amber-300/30 dark:hover:text-white"
               >
                 Experience
               </a>
 
-              <div className="ml-1 flex items-center pl-2 border-l border-zinc-300/70 dark:border-white/10">
+              <div className="flex items-center sm:ml-1 sm:pl-3 sm:border-l sm:border-zinc-300/70 dark:sm:border-white/10">
                 <ContactIcons
                   wiggleIcon={wiggleIcon}
                   handleIconClick={handleIconClick}
@@ -177,11 +173,7 @@ export default function Hero() {
           </div>
 
           <div
-            className="relative flex items-center justify-center will-change-transform"
-            style={{
-              transform:
-                "translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0)",
-            }}
+            className="relative flex w-full min-w-0 items-center justify-center lg:will-change-transform lg:[transform:translate3d(calc(var(--px,0)*14px),calc(var(--py,0)*10px),0)]"
           >
             <AgentTerminal />
           </div>
@@ -225,24 +217,27 @@ function ContactIcons({
     <div className="flex flex-row items-center gap-4">
       {data.contact
         .filter((link) => link.label !== "Instagram")
-        .map((link) => (
-          <Tooltip key={link.label}>
-            <TooltipTrigger asChild>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.aria}
-                onClick={() => handleIconClick(link.label.toLowerCase())}
-              >
-                {React.cloneElement(link.icon, {
-                  className: iconClass(link.label, wiggleIcon),
-                })}
-              </a>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">{link.label}</TooltipContent>
-          </Tooltip>
-        ))}
+        .map((link) => {
+          const isExternal = link.href.startsWith("http");
+          return (
+            <Tooltip key={link.label}>
+              <TooltipTrigger asChild>
+                <a
+                  href={link.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  aria-label={link.aria}
+                  onClick={() => handleIconClick(link.label.toLowerCase())}
+                >
+                  {React.cloneElement(link.icon, {
+                    className: iconClass(link.label, wiggleIcon),
+                  })}
+                </a>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{link.label}</TooltipContent>
+            </Tooltip>
+          );
+        })}
     </div>
   );
 }

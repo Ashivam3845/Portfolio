@@ -100,6 +100,8 @@ export function Globe({
     let currentPhi = phi;
     let currentTheta = globeConfig.theta ?? 0.4;
     let overlayAnimId = 0;
+    let isVisible = true;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDark = resolvedTheme === "dark";
 
     const onResize = () => {
@@ -116,7 +118,9 @@ export function Globe({
       width: width * 2,
       height: width * 2,
       onRender: (state) => {
-        if (!pointerInteracting.current) phi += 0.005;
+        if (!pointerInteracting.current && !reduceMotion && isVisible && !document.hidden) {
+          phi += 0.005;
+        }
         state.phi = phi + phiSpring.get();
         state.theta = thetaSpring.get();
         state.width = width * 2;
@@ -186,6 +190,10 @@ export function Globe({
     let beamProgress = 0;
 
     const drawOverlay = () => {
+      if (!isVisible || document.hidden) {
+        overlayAnimId = 0;
+        return;
+      }
       const overlay = overlayRef.current;
       if (!overlay || width === 0) {
         overlayAnimId = requestAnimationFrame(drawOverlay);
@@ -287,13 +295,39 @@ export function Globe({
       drawDot(HARYANA.lat, HARYANA.lng, AMBER);
       drawDot(BANGALORE.lat, BANGALORE.lng, GREEN);
 
-      overlayAnimId = requestAnimationFrame(drawOverlay);
+      if (!reduceMotion && isVisible && !document.hidden) {
+        overlayAnimId = requestAnimationFrame(drawOverlay);
+      } else {
+        overlayAnimId = 0;
+      }
     };
+
+    const scheduleOverlay = () => {
+      if (isVisible && !document.hidden && !overlayAnimId) {
+        overlayAnimId = requestAnimationFrame(drawOverlay);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) scheduleOverlay();
+      },
+      { threshold: 0.05 },
+    );
+    if (canvasRef.current) io.observe(canvasRef.current);
+
+    const onVisibility = () => {
+      if (!document.hidden) scheduleOverlay();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     overlayAnimId = requestAnimationFrame(drawOverlay);
 
     return () => {
       cancelAnimationFrame(overlayAnimId);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
@@ -302,7 +336,7 @@ export function Globe({
   return (
     <div
       className={cn(
-        "absolute inset-0 mt-8 mx-auto aspect-[1/1] w-full max-w-[450px]",
+        "relative lg:absolute lg:inset-0 lg:mt-8 mx-auto aspect-[1/1] w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[430px]",
         className,
       )}
     >

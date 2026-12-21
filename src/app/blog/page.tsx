@@ -4,10 +4,11 @@ import Image from "next/image";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { IconArrowLeft, IconArrowUpRight } from "@tabler/icons-react";
 import { TransitionLink } from "@/components/ui/transition-link";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata = {
-  title: "Blog — Shivam Aggarwal",
-  description: "Thoughts on software engineering, projects, and more.",
+  title: `Blog — ${SITE_NAME}`,
+  description: "Thoughts on AI, software engineering, projects, and more.",
 };
 
 export default function BlogPage() {
@@ -44,13 +45,8 @@ export default function BlogPage() {
         ) : (
           <ul className="flex flex-col divide-y divide-border/60">
             {posts.map((post, idx) => (
-              <BlurFade
-                key={post.slug}
-                delay={0.01 + idx * 0.05}
-                inView
-                className="pt-8 pb-8 first:pt-0"
-              >
-                <li>
+              <li key={post.slug} className="pt-8 pb-8 first:pt-0">
+                <BlurFade delay={0.01 + idx * 0.05} inView>
                   <TransitionLink
                     href={`/blog/${post.slug}`}
                     className="group flex items-start gap-4 sm:gap-5"
@@ -104,8 +100,8 @@ export default function BlogPage() {
                       </div>
                     </div>
                   </TransitionLink>
-                </li>
-              </BlurFade>
+                </BlurFade>
+              </li>
             ))}
           </ul>
         )}

@@ -19,6 +19,12 @@ export function CustomCursor() {
   }, []);
 
   useEffect(() => {
+    if (
+      !window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     let mouseX = 0;
     let mouseY = 0;
     let lastMouseX = 0;
@@ -56,6 +62,9 @@ export function CustomCursor() {
         }
         emojiRef.current = next;
         setEmoji(next);
+        if (next && !raf) {
+          raf = requestAnimationFrame(tick);
+        }
       }
     };
 
@@ -67,6 +76,10 @@ export function CustomCursor() {
     };
 
     const tick = () => {
+      if (!emojiRef.current) {
+        raf = 0;
+        return;
+      }
       // Smoothed velocity from per-frame mouse delta.
       const dx = mouseX - lastMouseX;
       const dy = mouseY - lastMouseY;
@@ -119,7 +132,6 @@ export function CustomCursor() {
 
     window.addEventListener("mousemove", onMove);
     document.addEventListener("mouseleave", onLeaveWindow);
-    raf = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("mousemove", onMove);

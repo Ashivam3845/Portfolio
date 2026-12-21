@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export interface GitHubStarsData {
   stars: number;
@@ -19,12 +19,16 @@ export function useGitHubStars(): UseGitHubStarsReturn {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchStars() {
       try {
-        const response = await fetch('/api/github-stars');
+        const response = await fetch("/api/github-stars", {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
-          throw new Error('Failed to fetch GitHub stars');
+          throw new Error("Failed to fetch GitHub stars");
         }
 
         const result = await response.json();
@@ -33,18 +37,22 @@ export function useGitHubStars(): UseGitHubStarsReturn {
           setData(result);
           setError(null);
         } else {
-          setError(result.error || 'Unknown error');
+          setError(result.error || "Unknown error");
         }
       } catch (err) {
-        console.error('Error fetching GitHub stars:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch GitHub stars');
-        // Keep previous data on error for graceful degradation
+        if (controller.signal.aborted) return;
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch GitHub stars",
+        );
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
     fetchStars();
+    return () => controller.abort();
   }, []);
 
   return { data, isLoading, error };

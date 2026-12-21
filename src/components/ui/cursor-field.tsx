@@ -109,6 +109,12 @@ export function CursorField() {
     };
 
     resize();
+    if (reduce) {
+      return () => {
+        themeObserver.disconnect();
+      };
+    }
+
     window.addEventListener("resize", resize);
     if (fine) {
       window.addEventListener("pointermove", onMove, { passive: true });
@@ -239,6 +245,16 @@ export function CursorField() {
       }
     };
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (running && !raf) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     const tick = (now: number) => {
       if (!running) return;
 
@@ -270,12 +286,15 @@ export function CursorField() {
       raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
+    if (!document.hidden) {
+      raf = requestAnimationFrame(tick);
+    }
 
     return () => {
       running = false;
       cancelAnimationFrame(raf);
       themeObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);

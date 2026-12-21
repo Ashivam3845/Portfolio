@@ -1,22 +1,29 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const GITHUB_USERNAME = process.env.GITHUB_USERNAME;
+const UPSTREAM_TIMEOUT_MS = 5000;
 
 interface ContributionDay {
   date: string;
   contributionCount: number;
-  contributionLevel: 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+  contributionLevel:
+    | "NONE"
+    | "FIRST_QUARTILE"
+    | "SECOND_QUARTILE"
+    | "THIRD_QUARTILE"
+    | "FOURTH_QUARTILE";
 }
 
 interface GitHubResponse {
-  data: {
-    user: {
-      contributionsCollection: {
-        contributionCalendar: {
-          totalContributions: number;
-          weeks: Array<{
-            contributionDays: ContributionDay[];
+  errors?: unknown[];
+  data?: {
+    user?: {
+      contributionsCollection?: {
+        contributionCalendar?: {
+          totalContributions?: number;
+          weeks?: Array<{
+            contributionDays?: ContributionDay[];
           }>;
         };
       };
@@ -25,7 +32,6 @@ interface GitHubResponse {
 }
 
 export async function GET() {
-  // Validate environment variables
   if (!GITHUB_TOKEN || !GITHUB_USERNAME) {
     return NextResponse.json({
       configured: false,
@@ -35,15 +41,12 @@ export async function GET() {
   }
 
   try {
-    // Calculate date range for past 48 days (7 weeks)
-    // Set 'to' to end of current day in UTC to avoid timezone-based date shifting
     const to = new Date();
     to.setUTCHours(23, 59, 59, 999);
 
     const from = new Date(to);
     from.setDate(from.getDate() - 48);
 
-    // GitHub GraphQL query for contribution calendar
     const query = `
       query($username: String!, $from: DateTime!, $to: DateTime!) {
         user(login: $username) {
@@ -63,11 +66,11 @@ export async function GET() {
       }
     `;
 
-    const response = await fetch('https://api.github.com/graphql', {
-      method: 'POST',
+    const response = await fetch("https://api.github.com/graphql", {
+      method: "POST",
       headers: {
         Authorization: `Bearer ${GITHUB_TOKEN}`,
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify({
         query,
@@ -77,40 +80,60 @@ export async function GET() {
           to: to.toISOString(),
         },
       }),
-      next: { revalidate: 600 }, // Cache for 10 minutes
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      next: { revalidate: 600 },
     });
 
     if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.statusText}`);
+      return NextResponse.json(
+        { error: "GitHub upstream error" },
+        { status: 502 },
+      );
     }
 
-    const data: GitHubResponse = await response.json();
+    const payload = (await response.json()) as GitHubResponse;
+    const calendar = payload?.data?.user?.contributionsCollection?.contributionCalendar;
 
-    if (!data.data?.user) {
-      throw new Error('Invalid GitHub response');
+    if (
+      (Array.isArray(payload?.errors) && payload.errors.length > 0) ||
+      !calendar ||
+      !Array.isArray(calendar.weeks)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid GitHub response" },
+        { status: 502 },
+      );
     }
 
-    // Flatten weeks into a single array of days
-    const contributions = data.data.user.contributionsCollection.contributionCalendar.weeks
-      .flatMap((week) => week.contributionDays)
+    const contributions = calendar.weeks
+      .flatMap((week) => (Array.isArray(week.contributionDays) ? week.contributionDays : []))
       .map((day) => ({
-        date: day.date,
-        count: day.contributionCount,
-        level: day.contributionLevel,
+        date: String(day.date ?? ""),
+        count: typeof day.contributionCount === "number" ? day.contributionCount : 0,
+        level: day.contributionLevel ?? "NONE",
       }));
 
-    const totalContributions = data.data.user.contributionsCollection.contributionCalendar.totalContributions;
+    const totalContributions =
+      typeof calendar.totalContributions === "number"
+        ? calendar.totalContributions
+        : 0;
 
-    return NextResponse.json({
-      contributions,
-      totalContributions,
-      period: '6 weeks',
-    });
-  } catch (error) {
-    console.error('Error fetching GitHub contributions:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch GitHub contributions' },
-      { status: 500 }
+      {
+        contributions,
+        totalContributions,
+        period: "6 weeks",
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=600, stale-while-revalidate=1200",
+        },
+      },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to fetch GitHub contributions" },
+      { status: 502 },
     );
   }
 }

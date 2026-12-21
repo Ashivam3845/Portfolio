@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface WakaTimeData {
   totalHours: number;
@@ -6,7 +6,7 @@ interface WakaTimeData {
   error: string | null;
 }
 
-const BASE_HOURS = 5223; // Your hardcoded base hours
+const BASE_HOURS = 5223;
 
 export function useWakaTime(): WakaTimeData {
   const [totalHours, setTotalHours] = useState(BASE_HOURS);
@@ -14,12 +14,16 @@ export function useWakaTime(): WakaTimeData {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchWakaTimeData() {
       try {
-        const response = await fetch('/api/wakatime');
+        const response = await fetch("/api/wakatime", {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
-          throw new Error('Failed to fetch WakaTime data');
+          throw new Error("Failed to fetch WakaTime data");
         }
 
         const data = await response.json();
@@ -30,21 +34,22 @@ export function useWakaTime(): WakaTimeData {
           return;
         }
 
-        // Add WakaTime hours to base hours
         const combinedHours = BASE_HOURS + (data.totalHours || 0);
         setTotalHours(combinedHours);
         setError(null);
       } catch (err) {
-        console.error('WakaTime fetch error:', err);
-        setError(err instanceof Error ? err.message : 'Unknown error');
-        // Keep using base hours on error
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : "Unknown error");
         setTotalHours(BASE_HOURS);
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
     fetchWakaTimeData();
+    return () => controller.abort();
   }, []);
 
   return { totalHours, isLoading, error };

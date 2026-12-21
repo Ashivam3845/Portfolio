@@ -9,8 +9,8 @@ import { useTransitionRouter } from "next-view-transitions";
 import { CommandPaletteButton } from "../command-palette/command-palette-button";
 import { IconBrandGithub, IconStar } from "@tabler/icons-react";
 import { useGitHubStars } from "@/hooks/useGitHubStars";
-
-const FALLBACK_REPO_URL = "https://github.com/shivy02/portfolio-website";
+import { safeExternalUrl } from "@/lib/safe-url";
+import { GITHUB_REPO_URL } from "@/lib/site";
 
 export const Navbar = ({
   navItems,
@@ -26,7 +26,7 @@ export const Navbar = ({
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const { data: starsData } = useGitHubStars();
-  const repoUrl = starsData?.url ?? FALLBACK_REPO_URL;
+  const repoUrl = safeExternalUrl(starsData?.url, ["github.com"], GITHUB_REPO_URL);
   const stars = starsData?.stars ?? 0;
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -71,8 +71,8 @@ export const Navbar = ({
         className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3.5 sm:px-10 lg:px-12">
-        <div className="flex items-center">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-10 sm:py-3.5 lg:px-12">
+        <div className="flex items-center shrink-0">
           {mounted && (
             <AnimatedLogo
               theme={resolvedTheme === "dark" ? "dark" : "light"}
@@ -82,12 +82,14 @@ export const Navbar = ({
           )}
         </div>
 
-        <nav className="flex items-center gap-3 sm:gap-6 ml-auto">
+        <nav className="flex items-center gap-2 xs:gap-3 sm:gap-6 ml-auto">
           {navItems.map((navItem, idx) => (
             <button
+              type="button"
               key={`link=${idx}`}
+              aria-label={navItem.name}
               onClick={() => handleNavClick(navItem.link)}
-              className="relative font-semibold text-slate-700 dark:text-muted-foreground items-center flex space-x-1 hover:text-black dark:hover:text-white transition-colors duration-200"
+              className="relative font-semibold text-slate-700 dark:text-muted-foreground items-center flex space-x-1 hover:text-black dark:hover:text-white transition-colors duration-200 p-1 sm:p-0"
             >
               <span className="block sm:hidden">{navItem.icon}</span>
               <span className="hidden sm:block text-sm">{navItem.name}</span>
@@ -102,7 +104,7 @@ export const Navbar = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Star this site on GitHub (${stars} stars)`}
-            className="group inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-background/40 hover:bg-background/70 hover:border-border px-2 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="group inline-flex items-center gap-1 sm:gap-1.5 rounded-md border border-border/60 bg-background/40 hover:bg-background/70 hover:border-border px-1.5 sm:px-2 py-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             <IconBrandGithub className="h-3.5 w-3.5" />
             <span className="flex items-center gap-0.5 tabular-nums">

@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export interface GitHubContribution {
   date: string;
   count: number;
-  level: 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+  level:
+    | "NONE"
+    | "FIRST_QUARTILE"
+    | "SECOND_QUARTILE"
+    | "THIRD_QUARTILE"
+    | "FOURTH_QUARTILE";
 }
 
 export interface GitHubData {
@@ -24,14 +29,16 @@ export function useGitHub(): UseGitHubReturn {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchGitHubData() {
       try {
-        const response = await fetch('/api/github', {
-          cache: 'no-store',
+        const response = await fetch("/api/github", {
+          signal: controller.signal,
         });
 
         if (!response.ok) {
-          throw new Error('Failed to fetch GitHub data');
+          throw new Error("Failed to fetch GitHub data");
         }
 
         const result = await response.json();
@@ -45,18 +52,22 @@ export function useGitHub(): UseGitHubReturn {
           setData(result);
           setError(null);
         } else {
-          setError(result.error || 'Unknown error');
+          setError(result.error || "Unknown error");
         }
       } catch (err) {
-        console.error('Error fetching GitHub data:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch GitHub data');
-        // Keep previous data on error for graceful degradation
+        if (controller.signal.aborted) return;
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch GitHub data",
+        );
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
 
     fetchGitHubData();
+    return () => controller.abort();
   }, []);
 
   return { data, isLoading, error };

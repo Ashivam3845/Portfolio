@@ -21,18 +21,18 @@ export const AnimatedLogo = ({
         setIsAnimating(true); 
     };
     return (
+        <button
+            type="button"
+            onClick={handleClick}
+            aria-label="Go to homepage"
+            className="inline-flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
         <motion.svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 375 375"
             className={className}
+            aria-hidden="true"
         >
-            {/* rectangle for clickable area on the logo */}
-            <rect
-                width="400%"
-                height="400%"
-                fill="transparent"
-                onClick={handleClick}
-            />
 
             {/* Animated Path */}
             <motion.path
@@ -55,8 +55,8 @@ export const AnimatedLogo = ({
                 style={{
                     transition:  "stroke 0.5s ease-in-out",
                 }}
-                onClick={handleClick}
             />
         </motion.svg>
+        </button>
     );
 };

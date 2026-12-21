@@ -61,7 +61,7 @@ export function SunsetLightbox({
                 src={photo.src}
                 alt={photo.alt}
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl [view-transition-name:sunset-zoom]"
+                className="max-h-[88dvh] max-w-[92vw] rounded-2xl object-contain shadow-2xl [view-transition-name:sunset-zoom]"
             />
             <button
                 ref={closeRef}

@@ -3,6 +3,7 @@
 import { GitHubContribution } from '@/hooks/useGitHub';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useEffect, useState, useMemo } from 'react';
+import { GITHUB_URL } from '@/lib/site';
 
 interface GitHubHeatmapProps {
   contributions: GitHubContribution[];
@@ -70,8 +71,7 @@ export function GitHubHeatmap({ contributions, isLoading }: GitHubHeatmapProps) 
   if (!displayContributions || displayContributions.length === 0) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-sm text-neutral-400">sorry, my access token probably expired 😕
-        </div>
+        <div className="text-sm text-neutral-400">GitHub activity unavailable</div>
       </div>
     );
   }
@@ -93,10 +93,10 @@ export function GitHubHeatmap({ contributions, isLoading }: GitHubHeatmapProps) 
                   <Tooltip key={day.date}>
                     <TooltipTrigger asChild>
                       <a
-                        href="https://github.com/Ashivam3845"
+                        href={GITHUB_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="View GitHub profile"
+                        aria-label={`${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${formatDate(day.date)}`}
                         className={`
                           block w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-[2px]
                           ${levelColors[displayLevel]}
