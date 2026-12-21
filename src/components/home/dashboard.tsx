@@ -303,7 +303,7 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
           inactiveZone={0.01}
         />
         <div
-          className="group/glow relative flex h-full flex-col justify-between gap-2 overflow-hidden rounded-lg border-0.75 p-4 shadow-[0px_0px_12px_0px_#ebecf0] dark:shadow-[0px_0px_27px_0px_#2D2D2D] bg-background transition-all"
+          className="group/glow relative flex h-full flex-col justify-between gap-2 overflow-hidden rounded-lg border-0.75 p-4 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_8px_24px_-14px_rgba(15,23,42,0.1)] dark:shadow-[0px_0px_27px_0px_#2D2D2D] bg-white dark:bg-background transition-all"
           style={{
             transitionDuration,
           }}

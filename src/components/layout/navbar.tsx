@@ -66,8 +66,8 @@ export const Navbar = ({
       className={cn(
         "fixed top-0 inset-x-0 z-[5000] w-full border-b transition-colors duration-200 backdrop-blur-xl",
         scrolled
-          ? "border-zinc-200/80 bg-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:border-white/10 dark:bg-zinc-950/75 dark:shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
-          : "border-zinc-200/40 bg-white/55 dark:border-white/5 dark:bg-zinc-950/40",
+          ? "border-zinc-200/90 bg-[#F8F7F4]/88 shadow-[0_6px_24px_-8px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-zinc-950/75 dark:shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
+          : "border-zinc-200/50 bg-[#F8F7F4]/65 dark:border-white/5 dark:bg-zinc-950/40",
         className,
       )}
     >

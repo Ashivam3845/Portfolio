@@ -77,7 +77,7 @@ export default async function OGImage() {
                         color: "#71717a",
                     }}
                 >
-                    <span>India</span>
+                    <span>Kalka, Haryana, India</span>
                     <span>·</span>
                     <span>Available for work</span>
                 </div>

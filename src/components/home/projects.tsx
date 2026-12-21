@@ -28,6 +28,7 @@ export default function Projects() {
                     <BlurFade
                         key={item.title}
                         delay={0.04 * 12 + index * 0.05}
+                        className={item.featured ? "md:col-span-2" : undefined}
                     >
                         <ProjectCard
                             href={item.href}
@@ -40,6 +41,7 @@ export default function Projects() {
                             image={item.image}
                             video={item.video}
                             thumbnail={item.thumbnail}
+                            featured={item.featured}
                         />
                     </BlurFade>
                 ))}
@@ -58,6 +60,7 @@ interface Props {
     image?: string;
     video?: string;
     thumbnail?: string;
+    featured?: boolean;
     links?: readonly {
         icon: React.ReactNode;
         type: string;
@@ -66,7 +69,7 @@ interface Props {
     className?: string;
 }
 
-export function ProjectCard({ title, href, description, dates, type, tags, link, image, video, thumbnail, links }: Props) {
+export function ProjectCard({ title, href, description, dates, type, tags, link, image, video, thumbnail, featured, links }: Props) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const cardRef = useRef<HTMLDivElement>(null);
     const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -143,18 +146,26 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
                 onMouseMove={tilt}
                 onMouseLeave={resetTilt}
                 className={
-                    "relative flex flex-col overflow-hidden border border-border/70 bg-card/85 backdrop-blur-md hover:border-amber-500/35 dark:hover:border-amber-300/30 hover:shadow-[0_24px_60px_rgba(120,60,220,0.18)] h-full will-change-transform transition-colors duration-300"
+                    "relative flex flex-col overflow-hidden border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-indigo-400/55 hover:shadow-[0_20px_50px_-14px_rgba(30,41,59,0.14)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md dark:shadow-none dark:hover:border-amber-300/30 dark:hover:shadow-[0_24px_60px_rgba(120,60,220,0.18)] h-full will-change-transform transition-all duration-300"
                 }
             >
                 <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="hidden dark:block pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     style={{
                         background:
                             "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,196,92,0.16), transparent 42%)",
                     }}
                 />
-                <div className="relative overflow-hidden h-48 sm:h-56 bg-muted">
+                <div
+                    aria-hidden
+                    className="dark:hidden pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                        background:
+                            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(79,70,229,0.06), transparent 46%)",
+                    }}
+                />
+                <div className={`relative overflow-hidden bg-muted ${featured ? "h-48 sm:h-72" : "h-48 sm:h-56"}`}>
                     {/* Thumbnail - Shows immediately, stays blurred until video plays */}
                     {video && thumbnail && (
                         <div className="absolute top-0 left-0 w-full h-full blur-sm scale-105">
@@ -189,7 +200,7 @@ export function ProjectCard({ title, href, description, dates, type, tags, link,
                             src={image}
                             alt={title}
                             fill
-                            sizes="(max-width: 768px) 100vw, 50vw"
+                            sizes={featured ? "(max-width: 768px) 100vw, 100vw" : "(max-width: 768px) 100vw, 50vw"}
                             className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                     )}

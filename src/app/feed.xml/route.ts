@@ -2,7 +2,7 @@ import { getAllPosts } from "@/lib/blog";
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const SITE_DESCRIPTION =
-  "Thoughts on AI engineering, scalable software systems, design, and projects.";
+  "Thoughts on AI, MLOps, scalable software systems, design, and projects.";
 
 function escapeXml(s: string): string {
   return s

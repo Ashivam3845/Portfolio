@@ -95,7 +95,7 @@ export default function RootLayout({
               fill={false}
               width={0}
               height={0}
-              className="z-1 blur-lg absolute max-w-5xl top-0 left-1/2 transform -translate-x-1/2 -translate-y-5/9 w-full pointer-events-none select-none"
+              className="hidden dark:block z-1 blur-lg absolute max-w-5xl top-0 left-1/2 transform -translate-x-1/2 -translate-y-5/9 w-full pointer-events-none select-none"
               aria-hidden="true"
             />
             {children}
