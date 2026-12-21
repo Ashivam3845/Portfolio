@@ -12,7 +12,7 @@ import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 export default function Experience() {
   return (
     <div className="flex flex-col">
-      <SectionHeading icon={<IconBriefcase2 className={headingIconClass}/>}>
+      <SectionHeading icon={<IconBriefcase2 className={headingIconClass} />}>
         Experience
       </SectionHeading>
       <TracingBeam>
@@ -39,14 +39,14 @@ export default function Experience() {
           Education
         </SectionHeading>
         <ExperienceItem
-          image="/experience/chitkara_logo.png"
-          company="Chitkara University"
-          role="B.E. Computer Science (AI Specialization)"
-          date="Aug 2022 - Aug 2026"
-          description=" "
-          location="Rajpura, Punjab"
-          skills={["AI", "Machine Learning", "Data Analytics", "Full-Stack"]}
-          href="https://www.chitkara.edu.in/"
+          image={data.education.image}
+          company={data.education.institution}
+          role={data.education.degree}
+          date={data.education.date}
+          description={data.education.description}
+          location={data.education.location}
+          skills={data.education.skills}
+          href={data.education.href}
         />
       </BlurFade>
     </div>
@@ -86,8 +86,9 @@ export const ExperienceItem = ({
   );
 
   return (
-    <div className="group/glow relative overflow-hidden p-4 border border-border/70 rounded-xl sm:rounded-lg bg-background/80 backdrop-blur-md hover:border-amber-500/30 dark:hover:border-amber-300/25 transition-all duration-300">
-      <SpotlightGlow color="rgba(255, 196, 92, 0.12)" />
+    <div className="group/glow relative overflow-hidden p-4 border border-zinc-200/90 rounded-xl sm:rounded-lg bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-indigo-400/50 hover:shadow-[0_12px_30px_-10px_rgba(30,41,59,0.1)] dark:border-border/70 dark:bg-background/80 dark:backdrop-blur-md dark:shadow-none dark:hover:border-amber-300/25 transition-all duration-300">
+      <SpotlightGlow color="rgba(79, 70, 229, 0.06)" className="dark:hidden" />
+      <SpotlightGlow color="rgba(255, 196, 92, 0.12)" className="hidden dark:block" />
       <div className="flex flex-row space-x-2">
         {href ? (
           <a

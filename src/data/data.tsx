@@ -11,6 +11,17 @@ export interface ExperienceEntry {
   href?: string;
 }
 
+export interface EducationEntry {
+  image: string;
+  institution: string;
+  degree: string;
+  date: string;
+  description: string;
+  location: string;
+  skills: string[];
+  href?: string;
+}
+
 export interface ProjectEntry {
   title: string;
   href: string;
@@ -22,16 +33,63 @@ export interface ProjectEntry {
   image?: string;
   video?: string;
   thumbnail?: string;
+  featured?: boolean;
+}
+
+export interface PatentEntry {
+  title: string;
+  id: string;
+  status: string;
+}
+
+export interface AchievementEntry {
+  title: string;
+  description: string;
+  badge: string;
+}
+
+export interface CertificationEntry {
+  title: string;
+  issuer: string;
+  date: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export const data = {
+  profile: {
+    name: "Shivam Aggarwal",
+    title: "Computer Science Engineer | AI Specialization",
+    email: "ashivam179@gmail.com",
+    phone: "+91 70158-09456",
+    location: "Kalka, Haryana, India",
+    github: "https://github.com/Ashivam3845",
+    linkedin: "https://linkedin.com/in/ashivam179",
+    summary:
+      "Computer Science undergraduate specializing in Artificial Intelligence with hands-on experience in Software Development, MLOps, and Machine Learning. Winner of Smart India Hackathon and holder of three filed patents.",
+  },
+
   experience: [
+    {
+      image: "/experience/finvasia-logo.svg",
+      company: "Finvasia",
+      role: "Junior MLOps (Intern)",
+      date: "July 2026 - Present",
+      description:
+        "Managed and maintained end-to-end ML pipelines and the product codebase, ensuring reliable deployments, seamless workflow execution, and efficient integration of new features. Monitored production logs, diagnosed pipeline failures, and resolved deployment issues to ensure the stability, performance, and availability of ML applications.",
+      location: "India",
+      skills: ["MLOps", "ML Pipelines", "Model Deployment", "CI/CD", "Docker"],
+    },
     {
       image: "/experience/greyb-logo.png",
       company: "GreyB Analytics Pvt. Ltd.",
       role: "Jr. Research Analyst (Intern)",
       date: "Aug 2025 - Dec 2025",
-      description: "Conducted prior art searches and patent invalidation studies; drafted detailed reports and claim charts mapping patent claims against prior art references. Collaborated with senior analysts to formulate search strategies and refine keyword strings for database queries.",
+      description:
+        "Conducted prior art searches and patent invalidation studies; drafted detailed reports and claim charts mapping patent claims against prior art references. Collaborated with senior analysts to formulate search strategies and refine keyword strings for database queries.",
       location: "India",
       skills: ["Data Analytics", "Prior Art Search", "Patent Invalidation"],
     },
@@ -40,11 +98,23 @@ export const data = {
       company: "Voizmed Pharma Private Limited",
       role: "Executive-IT & Support (Intern)",
       date: "April 2024 - July 2025",
-      description: "Developed web interfaces for industry applications, enhancing production efficiency and streamlining product promotion. Applied technical solutions to support business operations and optimize workflow processes.",
+      description:
+        "Developed web interfaces for industry applications, enhancing production efficiency and streamlining product promotion. Applied technical solutions to support business operations and optimize workflow processes.",
       location: "India",
       skills: ["IT Support", "Web Development", "Business Operations"],
     }
   ] as ExperienceEntry[],
+
+  education: {
+    image: "/experience/chitkara_logo.png",
+    institution: "Chitkara University",
+    degree: "B.E. Computer Science (AI Specialization)",
+    date: "Aug 2022 - Aug 2026",
+    description: "CGPA: 8.56 / 10",
+    location: "Rajpura, Punjab",
+    skills: ["AI & ML", "DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
+    href: "https://www.chitkara.edu.in/",
+  } as EducationEntry,
 
   projects: [
     {
@@ -52,10 +122,34 @@ export const data = {
       href: "#",
       dates: "Dec 2024",
       active: true,
-      type: "Hardware & Software",
+      type: "SIH Winner 2024",
+      featured: true,
       technologies: ["Python", "Edge Computing", "Computer Vision", "Machine Learning"],
-      description: "Developed a disaster management system using edge computing to detect victims in real-time during disasters. Received Rs.1 lakh from the Government of India for minimizing casualties and increasing rescue efficiency.",
+      description:
+        "Developed a disaster management system using edge computing to detect victims in real-time during disasters. Received Rs. 1 lakh from the Government of India for minimizing casualties and increasing rescue efficiency.",
       image: "/projects/jatayu.jpg",
+    },
+    {
+      title: "AI-Based Textile Defect Detection System",
+      href: "#",
+      dates: "2024",
+      active: true,
+      type: "Industrial Application",
+      technologies: ["TensorFlow", "PyTorch", "Python", "Computer Vision"],
+      description:
+        "Built an AI-driven defect detection system using TensorFlow & PyTorch for fabric manufacturing, integrating high-resolution cameras with a real-time dashboard. Automated sorting to enhance production efficiency and reduce manual inspection.",
+      image: "/projects/quality-control.jpg",
+    },
+    {
+      title: "AniSense: Behavioral Analysis AI",
+      href: "#",
+      dates: "",
+      active: true,
+      type: "Research Project",
+      technologies: ["Python", "Machine Learning", "Computer Vision", "Data Visualization"],
+      description:
+        "Designed an ML-driven system to analyze animal behavior in controlled environments. Facilitated data visualization pipelines for biological and environmental impact research.",
+      image: "/projects/anisense.jpg",
     },
     {
       title: "FinFlow AI",
@@ -64,18 +158,9 @@ export const data = {
       active: true,
       type: "Web Application",
       technologies: ["Next.js", "FastAPI", "Google Gemini", "Tailwind CSS"],
-      description: "A Gen-Z-focused financial super-app featuring a virtual recurring deposit vault and automated wealth-building insights.",
-      image: "/projects/finflow.jpg", 
-    },
-    {
-      title: "Quality Control System Textile Materials",
-      href: "#",
-      dates: "2024",
-      active: true,
-      type: "AI System",
-      technologies: ["TensorFlow", "PyTorch", "Python", "Computer Vision"],
-      description: "Built an AI-driven defect detection system using TensorFlow & PyTorch for fabric manufacturing, integrating high-resolution cameras with a real-time dashboard.",
-      image: "/projects/quality-control.jpg",
+      description:
+        "A Gen-Z-focused financial super-app featuring a virtual recurring deposit vault and automated wealth-building insights.",
+      image: "/projects/finflow.jpg",
     },
     {
       title: "Legal AI Intelligence Assistant",
@@ -84,10 +169,106 @@ export const data = {
       active: true,
       type: "Web Application",
       technologies: ["React", "Vite", "Vanilla CSS", "LLMs"],
-      description: "A professional co-pilot dashboard to assist advocates in summarizing documents and retrieving legal precedents.",
+      description:
+        "A professional co-pilot dashboard to assist advocates in summarizing documents and retrieving legal precedents.",
       image: "/projects/legal-ai.jpg",
     }
   ] as ProjectEntry[],
+
+  patents: [
+    {
+      title: "Autonomous Disaster Management System",
+      id: "IN.202411097000A",
+      status: "Filed Patent",
+    },
+    {
+      title: "Contamination Auto-Alert Smart Water Bottle",
+      id: "IN.202411074086A",
+      status: "Filed Patent",
+    },
+    {
+      title: "Geo-Fencing Based Transport Vehicle Mgmt. System",
+      id: "IN.202411017091A",
+      status: "Filed Patent",
+    },
+  ] as PatentEntry[],
+
+  achievements: [
+    {
+      title: "Winner, HackForge L&T EduTech Hackathon 2025",
+      description:
+        "Awarded at L&T EduTech HQ for developing an innovative solution to a real-world circuit design problem.",
+      badge: "2025",
+    },
+    {
+      title: "Winner, Smart India Hackathon 2024",
+      description:
+        "Received a ₹1 Lakh prize for developing an Unmanned Aircraft System for disaster rescue operations.",
+      badge: "₹1 Lakh Prize",
+    },
+    {
+      title: "500+ Data Structures & Algorithms Problems",
+      description:
+        "Solved 500+ DSA problems across LeetCode and GeeksforGeeks.",
+      badge: "500+ Solved",
+    },
+  ] as AchievementEntry[],
+
+  certifications: [
+    {
+      title: "Gen AI: Unlock Foundational Concepts",
+      issuer: "Google Cloud",
+      date: "Apr 2026",
+    },
+    {
+      title: "Introduction to Data Analytics for Business",
+      issuer: "Coursera",
+      date: "Apr 2026",
+    },
+    {
+      title: "Excel Fundamentals for Data Analysis",
+      issuer: "Macquarie University",
+      date: "Apr 2026",
+    },
+  ] as CertificationEntry[],
+
+  skills: [
+    {
+      category: "Languages",
+      items: ["Python", "Java", "C++", "SQL", "JavaScript"],
+    },
+    {
+      category: "Core Computer Science",
+      items: [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks",
+      ],
+    },
+    {
+      category: "Frameworks & Libraries",
+      items: ["React.js", "Node.js", "Django", "TensorFlow", "PyTorch", "OpenCV"],
+    },
+    {
+      category: "MLOps & AI",
+      items: [
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "NLP",
+        "Model Deployment",
+        "ML Pipelines",
+        "Docker",
+        "CI/CD",
+      ],
+    },
+    {
+      category: "Tools & Technologies",
+      items: ["Git", "GitHub", "Linux", "Docker", "Jenkins", "Power BI"],
+    },
+  ] as SkillGroup[],
 
   contact : [
     {
@@ -159,29 +340,21 @@ export const data = {
 
   tools: [
     { name: "Python", icon: "python", themeDependent: false },
-    { name: "TypeScript", icon: "typescript", themeDependent: false },
+    { name: "C++", icon: "cpp", themeDependent: false },
     { name: "JavaScript", icon: "javascript", themeDependent: false },
+    { name: "TypeScript", icon: "typescript", themeDependent: false },
     { name: "React", icon: "react", themeDependent: false },
     { name: "Next.js", icon: "nextjs", themeDependent: true },
     { name: "Node.js", icon: "nodejs", themeDependent: false },
-    { name: "Tailwind CSS", icon: "tailwind", themeDependent: false },
     { name: "SQL", icon: "sql", themeDependent: false },
-    { name: "MongoDB", icon: "mongodb", themeDependent: false },
-    { name: "Express", icon: "express", themeDependent: false },
     { name: "Docker", icon: "docker", themeDependent: false },
     { name: "Git", icon: "git", themeDependent: false },
     { name: "GitHub", icon: "github", themeDependent: true },
-    { name: "C++", icon: "cpp", themeDependent: false },
-    { name: "C", icon: "c", themeDependent: false },
-    { name: "Rust", icon: "rust", themeDependent: true },
+    { name: "Tailwind CSS", icon: "tailwind", themeDependent: false },
     { name: "HTML", icon: "html", themeDependent: false },
     { name: "CSS", icon: "css", themeDependent: false },
-    { name: "Azure", icon: "azure", themeDependent: false },
-    { name: "Figma", icon: "figma", themeDependent: false },
     { name: "VS Code", icon: "vscode", themeDependent: false },
-    { name: "React Native", icon: "reactnative", themeDependent: false },
-    { name: "Expo", icon: "expo", themeDependent: true },
-    { name: "Tauri", icon: "tauri", themeDependent: false },
+    { name: "PowerShell", icon: "powershell", themeDependent: false },
   ],
   sunsets: [
     {

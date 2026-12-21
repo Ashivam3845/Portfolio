@@ -19,54 +19,52 @@ interface Snippet {
 
 const SNIPPETS: Snippet[] = [
   {
-    id: "agent",
-    filename: "agent_runtime.ts",
-    status: "stream ready · 99.4% conf",
-    latency: "18 ms",
+    id: "mlops",
+    filename: "mlops_pipeline.py",
+    status: "pipeline healthy · 99.9% uptime",
+    latency: "14 ms",
     lines: [
       {
         tokens: [
-          { text: "const ", tone: "keyword" },
-          { text: "runtime", tone: "plain" },
+          { text: "pipeline", tone: "plain" },
           { text: " = ", tone: "plain" },
-          { text: "createAgent", tone: "fn" },
-          { text: "({", tone: "plain" },
-        ],
-      },
-      {
-        tokens: [
-          { text: "  vision", tone: "prop" },
-          { text: ": ", tone: "plain" },
-          { text: '"edge-yolov9"', tone: "string" },
-          { text: ",", tone: "plain" },
-        ],
-      },
-      {
-        tokens: [
-          { text: "  memory", tone: "prop" },
-          { text: ": ", tone: "plain" },
-          { text: "vectorStore", tone: "fn" },
+          { text: "MLPipeline", tone: "fn" },
           { text: "(", tone: "plain" },
-          { text: '"hybrid"', tone: "string" },
-          { text: "),", tone: "plain" },
         ],
       },
       {
         tokens: [
-          { text: "  latencyBudgetMs", tone: "prop" },
-          { text: ": ", tone: "plain" },
-          { text: "18", tone: "number" },
+          { text: "  stage", tone: "prop" },
+          { text: "=", tone: "plain" },
+          { text: '"production"', tone: "string" },
           { text: ",", tone: "plain" },
         ],
       },
-      { tokens: [{ text: "});", tone: "plain" }] },
+      {
+        tokens: [
+          { text: "  container", tone: "prop" },
+          { text: "=", tone: "plain" },
+          { text: '"docker/ci-cd"', tone: "string" },
+          { text: ",", tone: "plain" },
+        ],
+      },
+      {
+        tokens: [
+          { text: "  retries", tone: "prop" },
+          { text: "=", tone: "plain" },
+          { text: "3", tone: "number" },
+          { text: ",", tone: "plain" },
+        ],
+      },
+      { tokens: [{ text: ")", tone: "plain" }] },
       { tokens: [] },
       {
         tokens: [
-          { text: "await ", tone: "keyword" },
-          { text: "runtime.", tone: "plain" },
-          { text: "stream", tone: "fn" },
-          { text: "(inputFrame);", tone: "plain" },
+          { text: "pipeline.", tone: "plain" },
+          { text: "monitor_logs", tone: "fn" },
+          { text: "(alert=", tone: "prop" },
+          { text: "True", tone: "number" },
+          { text: ")", tone: "plain" },
         ],
       },
     ],
@@ -166,12 +164,12 @@ const SNIPPETS: Snippet[] = [
 ];
 
 const TONE_CLASS: Record<TokenTone, string> = {
-  keyword: "text-violet-700 dark:text-violet-300",
-  string: "text-amber-700 dark:text-amber-200",
-  number: "text-emerald-700 dark:text-emerald-300",
-  fn: "text-sky-700 dark:text-sky-300",
-  prop: "text-zinc-700 dark:text-zinc-200",
-  plain: "text-zinc-600 dark:text-zinc-400",
+  keyword: "text-indigo-700 font-medium dark:font-normal dark:text-violet-300",
+  string: "text-teal-700 dark:text-amber-200",
+  number: "text-rose-600 dark:text-emerald-300",
+  fn: "text-blue-700 dark:text-sky-300",
+  prop: "text-slate-800 dark:text-zinc-200",
+  plain: "text-slate-600 dark:text-zinc-400",
 };
 
 function totalLineChars(lines: CodeLine[]) {
@@ -264,35 +262,48 @@ export function AgentTerminal() {
 
   return (
     <div className="relative mx-auto w-full max-w-[540px]">
-      {/* Soft amber + violet ambient aura behind the glass window */}
+      {/* Dark mode: amber + violet ambient aura behind glass window */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_35%_30%,rgba(251,191,36,0.20),transparent_52%),radial-gradient(circle_at_75%_70%,rgba(139,92,246,0.22),transparent_55%)] blur-2xl dark:opacity-100 opacity-65"
+        className="hidden dark:block pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_35%_30%,rgba(251,191,36,0.20),transparent_52%),radial-gradient(circle_at_75%_70%,rgba(139,92,246,0.22),transparent_55%)] blur-2xl"
+      />
+      {/* Light mode: clean architectural offset shadow card */}
+      <div
+        aria-hidden
+        className="dark:hidden pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-50/80 via-slate-50/60 to-teal-50/80 transition-transform duration-500"
       />
 
       <div
         ref={cardRef}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
-        className="group relative overflow-hidden rounded-2xl border border-zinc-300/80 bg-white/80 shadow-[0_24px_70px_rgba(0,0,0,0.12)] backdrop-blur-xl will-change-transform transition-colors duration-300 hover:border-amber-500/40 dark:border-white/10 dark:bg-zinc-950/75 dark:shadow-[0_28px_80px_rgba(0,0,0,0.55)] dark:hover:border-amber-300/30"
+        className="group relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_24px_50px_-14px_rgba(15,23,42,0.14),0_4px_14px_-2px_rgba(15,23,42,0.06)] will-change-transform transition-colors duration-300 hover:border-indigo-400/50 dark:border-white/10 dark:bg-zinc-950/75 dark:backdrop-blur-xl dark:shadow-[0_28px_80px_rgba(0,0,0,0.55)] dark:hover:border-amber-300/30"
       >
-        {/* Cursor-tracking amber spotlight */}
+        {/* Cursor-tracking spotlight: cool indigo on light, warm amber on dark */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="hidden dark:block pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
               "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,196,92,0.14), transparent 48%)",
           }}
         />
+        <div
+          aria-hidden
+          className="dark:hidden pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(79,70,229,0.055), transparent 52%)",
+          }}
+        />
         <ShimmerBorder
           shimmerColor="rgba(255, 204, 112, 0.45)"
           duration="5s"
-          className="opacity-45"
+          className="hidden dark:block opacity-45"
         />
 
         {/* Window Top Chrome + File Tabs */}
-        <div className="relative z-10 flex items-center justify-between gap-3 border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
+        <div className="relative z-10 flex items-center justify-between gap-3 border-b border-zinc-200/80 bg-zinc-50/90 px-4 py-3 dark:border-white/10 dark:bg-transparent">
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/85" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
@@ -309,8 +320,8 @@ export function AgentTerminal() {
                   onClick={() => selectSnippet(idx)}
                   className={`rounded-md px-2 py-0.5 font-mono text-[11px] transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? "bg-amber-500/15 text-amber-800 border border-amber-500/30 dark:bg-amber-300/15 dark:text-amber-200 dark:border-amber-300/25"
-                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 border border-transparent"
+                      ? "bg-indigo-50 text-indigo-700 border border-indigo-200/90 font-medium dark:bg-amber-300/15 dark:text-amber-200 dark:border-amber-300/25 dark:font-normal"
+                      : "text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200 border border-transparent"
                   }`}
                 >
                   {item.filename}
@@ -352,7 +363,7 @@ export function AgentTerminal() {
                   {caretHere && (
                     <span
                       aria-hidden
-                      className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-[2px] animate-pulse bg-amber-500 dark:bg-amber-300"
+                      className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-[2px] animate-pulse bg-indigo-600 dark:bg-amber-300"
                     />
                   )}
                 </span>
@@ -362,15 +373,15 @@ export function AgentTerminal() {
         </div>
 
         {/* Bottom Telemetry Footer */}
-        <div className="relative z-10 flex items-center justify-between gap-3 border-t border-zinc-200/80 bg-zinc-100/60 px-4 py-2.5 text-[11px] dark:border-white/10 dark:bg-white/[0.02]">
-          <div className="flex items-center gap-2 font-mono text-zinc-700 dark:text-zinc-300">
+        <div className="relative z-10 flex items-center justify-between gap-3 border-t border-zinc-200/80 bg-zinc-50/90 px-4 py-2.5 text-[11px] dark:border-white/10 dark:bg-white/[0.02]">
+          <div className="flex items-center gap-2 font-mono text-slate-700 dark:text-zinc-300">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
             </span>
             <span>{snippet.status}</span>
           </div>
-          <span className="rounded bg-violet-500/10 px-1.5 py-0.5 font-mono text-violet-700 dark:bg-violet-400/15 dark:text-violet-200 tabular-nums">
+          <span className="rounded bg-indigo-50 border border-indigo-200/70 px-1.5 py-0.5 font-mono text-indigo-700 dark:border-transparent dark:bg-violet-400/15 dark:text-violet-200 tabular-nums">
             {snippet.latency}
           </span>
         </div>

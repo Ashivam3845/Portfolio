@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: `${post.title} — Shivam Patel`,
+    title: `${post.title} — Shivam Aggarwal`,
     description: post.description,
     openGraph: {
       type: "article",

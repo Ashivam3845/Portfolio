@@ -58,7 +58,7 @@ export default async function OGImage({ params }: Props) {
                                 boxShadow: "0 0 14px #22c55e",
                             }}
                         />
-                        shivypatel.com / blog
+                        Ashivam3845 / blog
                     </div>
                     <div style={{ display: "flex", gap: "20px" }}>
                         {date && <span>{date}</span>}
@@ -115,10 +115,10 @@ export default async function OGImage({ params }: Props) {
                     }}
                 >
                     <span style={{ color: "#fafafa", fontWeight: 600 }}>
-                        Shivam Patel
+                        Shivam Aggarwal
                     </span>
                     <span>·</span>
-                    <span>Software Engineer</span>
+                    <span>AI &amp; Software Engineer</span>
                 </div>
             </div>
         ),

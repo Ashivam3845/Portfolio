@@ -1,11 +1,11 @@
 import { getAllPosts } from "@/lib/blog";
 
 const SITE_URL = "https://shivypatel.com";
-const SITE_TITLE = "Shivam Patel";
+const SITE_TITLE = "Shivam Aggarwal";
 const SITE_DESCRIPTION =
-    "Thoughts on software engineering, design, and things I find interesting.";
-const AUTHOR_EMAIL = "shivypat02@gmail.com";
-const AUTHOR_NAME = "Shivam Patel";
+    "Thoughts on AI, MLOps, software engineering, and things I find interesting.";
+const AUTHOR_EMAIL = "ashivam179@gmail.com";
+const AUTHOR_NAME = "Shivam Aggarwal";
 
 function escapeXml(s: string): string {
     return s

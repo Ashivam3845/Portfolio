@@ -16,9 +16,9 @@ import {
 import { data } from "@/data/data";
 
 const FOCUS_DOMAINS = [
-  "Edge Vision & Drones",
-  "LLM Co-Pilots",
+  "MLOps & Pipelines",
   "Computer Vision",
+  "3 Filed Patents",
   "Full-Stack Systems",
 ];
 
@@ -86,7 +86,7 @@ export default function Hero() {
                   className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 />
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-zinc-300/70 bg-white/60 px-3 py-1 text-xs font-medium text-zinc-700 backdrop-blur-md dark:border-white/10 dark:bg-white/5 dark:text-zinc-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:shadow-none dark:backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
                   <span
                     className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-70 ${
@@ -101,28 +101,36 @@ export default function Hero() {
                 </span>
                 {status}
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-amber-700/85 dark:text-amber-200/75">
-                AI Systems · Full-Stack
+              <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-indigo-700/85 dark:text-amber-200/75">
+                MLOps · AI Systems · Full-Stack
               </span>
             </div>
 
-            <h1 className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-[0.9] tracking-tight text-zinc-950 sm:text-7xl lg:text-[5.5rem] dark:text-zinc-50">
+            <h1 className="mt-6 font-[family-name:var(--font-display)] text-6xl leading-[0.9] tracking-tight text-slate-950 sm:text-7xl lg:text-[5.5rem] dark:text-zinc-50">
               Shivam{" "}
-              <span className="bg-gradient-to-r from-amber-700 via-amber-500 to-violet-600 bg-clip-text text-transparent dark:from-amber-200 dark:via-amber-50 dark:to-violet-300">
-                Aggarwal
+              <span className="relative inline-block">
+                <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 bg-clip-text text-transparent dark:from-amber-200 dark:via-amber-50 dark:to-violet-300">
+                  Aggarwal
+                </span>
+                <span
+                  aria-hidden
+                  className="dark:hidden absolute -bottom-1.5 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-indigo-600/70 via-sky-500/60 to-teal-500/40"
+                />
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
-              Architecting edge-AI vision pipelines, LLM co-pilots, and
-              scalable full-stack products engineered for real-world impact.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-300">
+              Computer Science undergraduate specializing in AI with hands-on
+              experience in MLOps, ML pipelines, and scalable full-stack
+              products. Smart India Hackathon winner and holder of three filed
+              patents.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
               {FOCUS_DOMAINS.map((domain) => (
                 <span
                   key={domain}
-                  className="rounded-md border border-zinc-300/70 bg-white/50 px-2.5 py-1 font-mono text-[11px] text-zinc-700 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300"
+                  className="rounded-md border border-zinc-200/90 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.04] dark:font-normal dark:text-zinc-300 dark:shadow-none dark:backdrop-blur-sm dark:hover:border-amber-300/30 dark:hover:text-amber-100"
                 >
                   {domain}
                 </span>
@@ -136,11 +144,11 @@ export default function Hero() {
                 onClick={(e) => scrollToSection(e, "projects")}
                 onMouseMove={handleCtaMove}
                 onMouseLeave={resetCta}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-amber-700/30 bg-zinc-950 px-5 py-2.5 text-sm font-medium text-amber-50 transition-colors dark:border-amber-200/20 dark:bg-white/5 dark:text-zinc-100"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-slate-900 bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_20px_-6px_rgba(15,23,42,0.45)] transition-all hover:bg-indigo-700 hover:border-indigo-700 dark:border-amber-200/20 dark:bg-white/5 dark:text-zinc-100 dark:shadow-none dark:hover:bg-white/10 dark:hover:border-amber-200/35"
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 hidden dark:block"
                   style={{
                     background:
                       "radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255,196,92,0.35), transparent 60%)",
@@ -148,13 +156,13 @@ export default function Hero() {
                 />
                 <span className="relative">Explore Projects</span>
                 <IconArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                <ShimmerBorder />
+                <ShimmerBorder className="hidden dark:block" />
               </a>
 
               <a
                 href="#experience"
                 onClick={(e) => scrollToSection(e, "experience")}
-                className="inline-flex items-center rounded-full border border-zinc-300/70 bg-white/50 px-4 py-2.5 text-sm font-medium text-zinc-800 backdrop-blur-md transition-colors hover:border-amber-500/40 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-amber-300/30 dark:hover:text-white"
+                className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:shadow-none dark:backdrop-blur-md dark:hover:border-amber-300/30 dark:hover:text-white"
               >
                 Experience
               </a>
@@ -200,11 +208,11 @@ const getStatus = () => {
 };
 
 const iconClass = (label: string, wiggleIcon: string | null) =>
-  `h-5 w-5 text-zinc-500 dark:text-zinc-300 ${
+  `h-5 w-5 text-slate-500 dark:text-zinc-300 ${
     wiggleIcon === label.toLowerCase()
       ? "animate-wiggle scale-150 transition-transform duration-200"
       : ""
-  } hover:scale-125 hover:text-amber-500 dark:hover:text-amber-200 transition-transform duration-300`;
+  } hover:scale-125 hover:text-indigo-600 dark:hover:text-amber-200 transition-transform duration-300`;
 
 function ContactIcons({
   wiggleIcon,
