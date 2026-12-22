@@ -10,6 +10,7 @@ import {
     IconBrandLinkedin,
     IconBriefcase2,
     IconBrush,
+    IconCertificate,
     IconCheck,
     IconCopy,
     IconHome,
@@ -19,6 +20,7 @@ import {
     IconRss,
     IconSearch,
     IconSun,
+    IconTrophy,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
@@ -181,12 +183,22 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
                             <Item
                                 icon={<IconBrush className="h-4 w-4" />}
                                 label="Projects"
-                                onSelect={() => run(() => goToSection("projects"))}
+                                onSelect={() => run(() => router.push("/projects"))}
                             />
                             <Item
                                 icon={<IconBriefcase2 className="h-4 w-4" />}
                                 label="Experience"
                                 onSelect={() => run(() => goToSection("experience"))}
+                            />
+                            <Item
+                                icon={<IconTrophy className="h-4 w-4" />}
+                                label="Achievements"
+                                onSelect={() => run(() => router.push("/achievements"))}
+                            />
+                            <Item
+                                icon={<IconCertificate className="h-4 w-4" />}
+                                label="Certifications"
+                                onSelect={() => run(() => router.push("/certifications"))}
                             />
                             <Item
                                 icon={<IconPencil className="h-4 w-4" />}

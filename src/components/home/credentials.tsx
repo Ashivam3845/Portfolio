@@ -9,12 +9,14 @@ import {
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 import { Badge } from "@/components/ui/badge";
 import {
+  IconArrowUpRight,
   IconAward,
   IconBulb,
   IconCertificate,
   IconCode,
   IconTrophy,
 } from "@tabler/icons-react";
+import { TransitionLink } from "@/components/ui/transition-link";
 
 export default function Credentials() {
   return (
@@ -61,6 +63,15 @@ export default function Credentials() {
                 </div>
               </BlurFade>
             ))}
+          </div>
+          <div className="mt-5 flex justify-start">
+            <TransitionLink
+              href="/achievements"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              View achievements &amp; patents
+              <IconArrowUpRight className="h-4 w-4" />
+            </TransitionLink>
           </div>
         </div>
 
@@ -138,6 +149,15 @@ export default function Credentials() {
               </div>
             </BlurFade>
           ))}
+        </div>
+        <div className="mt-6 flex justify-center">
+          <TransitionLink
+            href="/certifications"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            View all certifications
+            <IconArrowUpRight className="h-4 w-4" />
+          </TransitionLink>
         </div>
       </div>
 

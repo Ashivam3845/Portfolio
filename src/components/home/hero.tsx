@@ -116,7 +116,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-300">
-              Computer Science undergraduate specializing in AI with hands-on
+              Computer Science Graduated specializing in AI with hands-on
               experience in MLOps, ML pipelines, and scalable full-stack
               products. Smart India Hackathon winner and holder of three filed
               patents.

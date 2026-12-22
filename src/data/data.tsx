@@ -1,4 +1,4 @@
-import { IconHome, IconBrandGithub, IconBrush, IconBriefcase2, IconBrandLinkedin, IconMail, IconPencil } from "@tabler/icons-react"
+import { IconHome, IconBrandGithub, IconBrush, IconBriefcase2, IconBrandLinkedin, IconMail, IconPencil, IconTrophy, IconCertificate } from "@tabler/icons-react"
 
 export interface ExperienceEntry {
   image: string;
@@ -69,7 +69,7 @@ export const data = {
     github: "https://github.com/Ashivam3845",
     linkedin: "https://linkedin.com/in/ashivam179",
     summary:
-      "Computer Science undergraduate specializing in Artificial Intelligence with hands-on experience in Software Development, MLOps, and Machine Learning. Winner of Smart India Hackathon and holder of three filed patents.",
+      "Computer Science graduate specializing in Artificial Intelligence with hands-on experience in Software Development, MLOps, and Machine Learning. Winner of Smart India Hackathon and holder of three filed patents.",
   },
 
   experience: [
@@ -299,13 +299,25 @@ export const data = {
     },
     {
       name: "Projects",
-      link: "projects",
-      icon: <IconBrush className="subpixel-antialiased h-5 w-5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-300 hover:dark:text-zinc-50 hover:animate-wiggle animate-wiggle transition-colors duration-100" />
+      link: "/projects",
+      icon: <IconBrush className="subpixel-antialiased h-5 w-5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-300 hover:dark:text-zinc-50 hover:animate-wiggle animate-wiggle transition-colors duration-100" />,
     },
     {
       name: "Experience",
       link: "experience",
       icon: <IconBriefcase2 className="subpixel-antialiased h-5 w-5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-300 hover:dark:text-zinc-50 hover:animate-wiggle animate-wiggle transition-colors duration-100" />,
+    },
+    {
+      name: "Achievements",
+      link: "/achievements",
+      desktopOnly: true,
+      icon: <IconTrophy className="subpixel-antialiased h-5 w-5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-300 hover:dark:text-zinc-50 hover:animate-wiggle animate-wiggle transition-colors duration-100" />,
+    },
+    {
+      name: "Certifications",
+      link: "/certifications",
+      desktopOnly: true,
+      icon: <IconCertificate className="subpixel-antialiased h-5 w-5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-300 hover:dark:text-zinc-50 hover:animate-wiggle animate-wiggle transition-colors duration-100" />,
     },
     {
       name: "Blog",

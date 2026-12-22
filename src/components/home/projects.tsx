@@ -12,10 +12,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlurFade } from "../ui/blur-fade";
 import { data } from "../../data/data"
-import { IconBrush, IconLink } from "@tabler/icons-react";
+import { IconArrowUpRight, IconBrush, IconLink } from "@tabler/icons-react";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
 import { motion } from "motion/react";
 import { safeExternalUrl } from "@/lib/safe-url";
+import { TransitionLink } from "@/components/ui/transition-link";
 
 export default function Projects() {
     return (
@@ -45,6 +46,15 @@ export default function Projects() {
                         />
                     </BlurFade>
                 ))}
+            </div>
+            <div className="mt-8 flex justify-center">
+                <TransitionLink
+                    href="/projects"
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                    View all projects
+                    <IconArrowUpRight className="h-4 w-4" />
+                </TransitionLink>
             </div>
         </div>
     );
