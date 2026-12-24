@@ -2,11 +2,16 @@
 
 import { IconMoonStars, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [isToggling, setIsToggling] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleToggle = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark";
@@ -35,9 +40,11 @@ export function ModeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={
-        resolvedTheme === "dark"
-          ? "Switch to light mode"
-          : "Switch to dark mode"
+        !mounted
+          ? "Toggle theme"
+          : resolvedTheme === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
       }
       className="relative flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-zinc-300 dark:hover:text-zinc-50"
     >

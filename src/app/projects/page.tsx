@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="relative z-10 pt-32 sm:pt-40 pb-16 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-7xl">
         <BlurFade delay={0.005} inView>
           <TransitionLink
             href="/"

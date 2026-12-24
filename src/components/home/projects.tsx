@@ -11,54 +11,234 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { BlurFade } from "../ui/blur-fade";
-import { data } from "../../data/data"
-import { IconArrowUpRight, IconBrush, IconLink } from "@tabler/icons-react";
+import { data, type ProjectEntry } from "../../data/data";
+import {
+    IconArrowUpRight,
+    IconBrush,
+    IconLink,
+    IconSparkles,
+} from "@tabler/icons-react";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
-import { motion } from "motion/react";
+import { SpotlightGlow } from "@/components/ui/spotlight-glow";
+import { AnimatePresence, motion } from "motion/react";
 import { safeExternalUrl } from "@/lib/safe-url";
 import { TransitionLink } from "@/components/ui/transition-link";
 
+/**
+ * Renders the visual media (video or image) for a project preview.
+ */
+function ProjectPreviewMedia({ project }: { project: ProjectEntry }) {
+    return (
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-muted">
+            {project.video ? (
+                <video
+                    src={project.video}
+                    poster={project.thumbnail}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover object-top"
+                />
+            ) : project.image ? (
+                <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-center"
+                />
+            ) : null}
+            <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent"
+            />
+        </div>
+    );
+}
+
+/**
+ * Renders an optional external project link pill when a valid URL is configured.
+ */
+function ProjectExternalPill({ href }: { href: string }) {
+    const safeHref = safeExternalUrl(href);
+    if (!safeHref || safeHref === "#") return null;
+    const isExternal = safeHref.startsWith("http");
+
+    return (
+        <Link
+            href={safeHref}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/90 px-3 py-1 text-xs font-medium text-slate-800 shadow-xs transition-colors hover:border-indigo-400/60 hover:text-indigo-700 dark:border-white/15 dark:bg-white/10 dark:text-zinc-100 dark:hover:border-amber-300/40 dark:hover:text-amber-200"
+        >
+            <IconLink className="h-3.5 w-3.5" />
+            Visit project
+        </Link>
+    );
+}
+
 export default function Projects() {
+    const projects = data.projects;
+    const [selectedIdx, setSelectedIdx] = useState(0);
+    const current = projects[selectedIdx] ?? projects[0];
+
     return (
         <div className="flex flex-col">
             <SectionHeading icon={<IconBrush className={headingIconClass} />}>
                 Projects
             </SectionHeading>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 w-full">
-                {data.projects.map((item, index) => (
-                    <BlurFade
-                        key={item.title}
-                        delay={0.04 * 12 + index * 0.05}
-                        className={item.featured ? "md:col-span-2" : undefined}
-                    >
-                        <ProjectCard
-                            href={item.href}
-                            key={item.title}
-                            title={item.title}
-                            description={item.description}
-                            dates={item.dates}
-                            type={item.type}
-                            tags={item.technologies}
-                            image={item.image}
-                            video={item.video}
-                            thumbnail={item.thumbnail}
-                            featured={item.featured}
-                        />
+
+            {current && (
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+                    {/* Numbered Editorial Index Rows */}
+                    <BlurFade delay={0.08} className="order-2 lg:order-1">
+                        <div className="divide-y divide-border/70 rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md">
+                            {projects.map((item, idx) => {
+                                const active = idx === selectedIdx;
+                                return (
+                                    <button
+                                        key={item.title}
+                                        type="button"
+                                        onMouseEnter={() => setSelectedIdx(idx)}
+                                        onFocus={() => setSelectedIdx(idx)}
+                                        onClick={() => setSelectedIdx(idx)}
+                                        className={`group flex w-full flex-col gap-2.5 p-4 sm:p-5 text-left transition-colors first:rounded-t-2xl last:rounded-b-2xl cursor-pointer ${
+                                            active
+                                                ? "bg-indigo-50/70 dark:bg-amber-300/[0.06]"
+                                                : "hover:bg-zinc-50/80 dark:hover:bg-white/[0.02]"
+                                        }`}
+                                    >
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="flex items-baseline gap-3 min-w-0">
+                                                <span
+                                                    className={`font-mono text-xs font-semibold shrink-0 transition-colors ${
+                                                        active
+                                                            ? "text-indigo-600 dark:text-amber-300"
+                                                            : "text-muted-foreground"
+                                                    }`}
+                                                >
+                                                    {String(idx + 1).padStart(2, "0")}
+                                                </span>
+                                                <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground truncate">
+                                                    {item.title}
+                                                </h3>
+                                            </div>
+                                            <div className="flex items-center gap-2 shrink-0">
+                                                {item.dates && (
+                                                    <span className="hidden sm:inline font-mono text-xs text-muted-foreground">
+                                                        {item.dates}
+                                                    </span>
+                                                )}
+                                                <span
+                                                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                                                        active
+                                                            ? "bg-indigo-600 text-white dark:bg-amber-300/20 dark:text-amber-200"
+                                                            : "bg-secondary text-secondary-foreground"
+                                                    }`}
+                                                >
+                                                    {item.type}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex flex-wrap gap-1.5 pl-7">
+                                            {item.technologies.map((tech) => (
+                                                <span
+                                                    key={tech}
+                                                    className="rounded-md border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </BlurFade>
-                ))}
-            </div>
+
+                    {/* Sticky Live Preview Panel */}
+                    <BlurFade delay={0.14} className="order-1 lg:order-2 lg:sticky lg:top-24">
+                        <div className="group/glow relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_12px_36px_-14px_rgba(15,23,42,0.1)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md">
+                            <SpotlightGlow
+                                color="rgba(79, 70, 229, 0.06)"
+                                className="dark:hidden"
+                            />
+                            <SpotlightGlow
+                                color="rgba(255, 196, 92, 0.12)"
+                                className="hidden dark:block"
+                            />
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={current.title}
+                                    initial={{ opacity: 0, scale: 0.985 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.985 }}
+                                    transition={{ duration: 0.22 }}
+                                >
+                                    <ProjectPreviewMedia project={current} />
+                                    <div className="relative p-5 space-y-3">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="font-mono text-[11px] font-semibold tracking-wider text-indigo-600 dark:text-amber-300">
+                                                {String(selectedIdx + 1).padStart(2, "0")}
+                                            </span>
+                                            {current.type && (
+                                                <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-200">
+                                                    {current.featured && <IconSparkles className="h-3 w-3" />}
+                                                    {current.type}
+                                                </span>
+                                            )}
+                                            {current.dates && (
+                                                <span className="font-mono text-[11px] text-muted-foreground">
+                                                    {current.dates}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <h4 className="text-lg font-bold tracking-tight text-foreground">
+                                            {current.title}
+                                        </h4>
+                                        <p className="text-sm leading-relaxed text-muted-foreground">
+                                            {current.description}
+                                        </p>
+
+                                        <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {current.technologies.map((tech) => (
+                                                    <Badge
+                                                        key={tech}
+                                                        variant="secondary"
+                                                        className="px-2 py-0.5 text-[11px]"
+                                                    >
+                                                        {tech}
+                                                    </Badge>
+                                                ))}
+                                            </div>
+                                            <ProjectExternalPill href={current.href} />
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </BlurFade>
+                </div>
+            )}
+
             <div className="mt-8 flex justify-center">
                 <TransitionLink
                     href="/projects"
                     className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                    View all projects
+                    View all {projects.length} projects
                     <IconArrowUpRight className="h-4 w-4" />
                 </TransitionLink>
             </div>
         </div>
     );
 }
+
 interface Props {
     title: string;
     href?: string;
