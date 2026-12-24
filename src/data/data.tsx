@@ -25,11 +25,14 @@ export interface EducationEntry {
 export interface ProjectEntry {
   title: string;
   href: string;
+  githubUrl?: string;
   dates: string;
   active: boolean;
   type: string;
   technologies: string[];
   description: string;
+  contribution: string[];
+  working: string[];
   image?: string;
   video?: string;
   thumbnail?: string;
@@ -120,6 +123,7 @@ export const data = {
     {
       title: "Jatayu: Autonomous Rescue Drone",
       href: "#",
+      githubUrl: "https://github.com/Ashivam3845",
       dates: "Dec 2024",
       active: true,
       type: "SIH Winner 2024",
@@ -127,50 +131,104 @@ export const data = {
       technologies: ["Python", "Edge Computing", "Computer Vision", "Machine Learning"],
       description:
         "Developed a disaster management system using edge computing to detect victims in real-time during disasters. Received Rs. 1 lakh from the Government of India for minimizing casualties and increasing rescue efficiency.",
+      contribution: [
+        "Designed and implemented the real-time edge computer vision pipeline for human/victim detection across rugged disaster zones.",
+        "Optimized lightweight ML inference models to run reliably on constrained onboard drone hardware without cloud latency.",
+        "Co-led the Smart India Hackathon 2024 winning system architecture and live field demonstration (awarded ₹1 Lakh by the Government of India).",
+      ],
+      working: [
+        "Onboard optical and thermal camera feeds capture continuous aerial video during autonomous search sweeps.",
+        "Edge-deployed ML models inspect incoming frames locally on the drone to detect victims and terrain hazards in real time.",
+        "Detected victim locations, bounding boxes, and GPS telemetry are transmitted immediately to rescue teams for rapid dispatch.",
+      ],
       image: "/projects/jatayu.jpg",
     },
     {
       title: "AI-Based Textile Defect Detection System",
       href: "#",
+      githubUrl: "https://github.com/Ashivam3845",
       dates: "2024",
       active: true,
       type: "Industrial Application",
       technologies: ["TensorFlow", "PyTorch", "Python", "Computer Vision"],
       description:
         "Built an AI-driven defect detection system using TensorFlow & PyTorch for fabric manufacturing, integrating high-resolution cameras with a real-time dashboard. Automated sorting to enhance production efficiency and reduce manual inspection.",
-      image: "/projects/quality-control.jpg",
+      contribution: [
+        "Trained and evaluated deep learning models using TensorFlow and PyTorch to detect and localize weave tears, snags, and fabric defects.",
+        "Integrated high-resolution industrial camera streams with a real-time quality monitoring dashboard.",
+        "Engineered automated defect alerting and sorting workflows to boost factory throughput and reduce manual inspection.",
+      ],
+      working: [
+        "High-resolution overhead cameras continuously scan manufactured fabric rolls moving across factory rollers.",
+        "Computer vision models analyze surface weave geometry frame by frame to isolate tears, holes, and structural flaws.",
+        "Flagged defects appear instantly on the operator dashboard and trigger automated sorting signals on the line.",
+      ],
+      image: "/projects/textile-defect.jpg",
     },
     {
       title: "AniSense: Behavioral Analysis AI",
       href: "#",
+      githubUrl: "https://github.com/Ashivam3845",
       dates: "",
       active: true,
       type: "Research Project",
       technologies: ["Python", "Machine Learning", "Computer Vision", "Data Visualization"],
       description:
         "Designed an ML-driven system to analyze animal behavior in controlled environments. Facilitated data visualization pipelines for biological and environmental impact research.",
+      contribution: [
+        "Built the multi-subject computer vision tracking and behavioral classification pipeline for group observation.",
+        "Developed automated data visualization pipelines to chart movement trajectories, activity levels, and group interactions.",
+        "Structured reproducible analytics outputs for biological and environmental impact studies.",
+      ],
+      working: [
+        "Overhead cameras record animal groups inside controlled research habitats over extended observation windows.",
+        "Computer vision models assign persistent IDs, extract pose keypoints, and compute movement trajectories and inter-animal proximity.",
+        "Aggregated behavioral metrics feed into visualization dashboards for researchers to evaluate group dynamics.",
+      ],
       image: "/projects/anisense.jpg",
     },
     {
       title: "FinFlow AI",
       href: "#",
+      githubUrl: "https://github.com/Ashivam3845",
       dates: "April 2026",
       active: true,
       type: "Web Application",
       technologies: ["Next.js", "FastAPI", "Google Gemini", "Tailwind CSS"],
       description:
         "A Gen-Z-focused financial super-app featuring a virtual recurring deposit vault and automated wealth-building insights.",
+      contribution: [
+        "Architected the full-stack application connecting a Next.js + Tailwind CSS frontend with FastAPI backend services.",
+        "Built the virtual recurring deposit vault and gamified savings & cashback reward mechanics.",
+        "Integrated Google Gemini to deliver personalized spending summaries and automated wealth-building recommendations.",
+      ],
+      working: [
+        "Users create virtual recurring deposit vaults and connect everyday spending or savings milestones.",
+        "FastAPI services track deposit streaks, compute cashback rewards, and maintain real-time vault balances.",
+        "Google Gemini analyzes saving patterns to surface concise, actionable financial insights inside the dashboard.",
+      ],
       image: "/projects/finflow.jpg",
     },
     {
       title: "Legal AI Intelligence Assistant",
       href: "#",
+      githubUrl: "https://github.com/Ashivam3845",
       dates: "April 2026",
       active: true,
       type: "Web Application",
       technologies: ["React", "Vite", "Vanilla CSS", "LLMs"],
       description:
         "A professional co-pilot dashboard to assist advocates in summarizing documents and retrieving legal precedents.",
+      contribution: [
+        "Designed and developed the React + Vite legal co-pilot dashboard optimized for fast case-file review.",
+        "Implemented LLM-powered document summarization and archived jury/court precedent retrieval flows.",
+        "Crafted a focused layout for comparing case briefs alongside cited historical judgments.",
+      ],
+      working: [
+        "Advocates input case briefs, petitions, or legal queries into the assistant workspace.",
+        "LLM retrieval and synthesis pipelines search archived court and jury case knowledge to extract relevant precedents.",
+        "Structured summaries, key citations, and supporting arguments are presented side-by-side for rapid case prep.",
+      ],
       image: "/projects/legal-ai.jpg",
     }
   ] as ProjectEntry[],
