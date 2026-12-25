@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Connected ML pipeline stages with healthy indicators">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090a10" />
+      <stop offset="1" stop-color="#131624" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1" />
+      <stop offset="0.5" stop-color="#a78bfa" />
+      <stop offset="1" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <g stroke="#fafafa" stroke-opacity="0.045" stroke-width="1">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600" />
+    <path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900" />
+  </g>
+  <!-- Connecting flow line -->
+  <line x1="250" y1="450" x2="1350" y2="450" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round" />
+  <!-- 4 Pipeline stage nodes -->
+  <g transform="translate(180 350)">
+    <rect width="230" height="200" rx="20" fill="#141622" stroke="#6366f1" stroke-opacity="0.65" stroke-width="2" />
+    <circle cx="38" cy="38" r="7" fill="#34d399" />
+    <rect x="30" y="84" width="130" height="14" rx="5" fill="#e4e4e7" fill-opacity="0.85" />
+    <rect x="30" y="114" width="165" height="10" rx="4" fill="#52525b" />
+    <rect x="30" y="138" width="110" height="10" rx="4" fill="#52525b" />
+  </g>
+  <g transform="translate(505 350)">
+    <rect width="230" height="200" rx="20" fill="#141622" stroke="#8b5cf6" stroke-opacity="0.65" stroke-width="2" />
+    <circle cx="38" cy="38" r="7" fill="#34d399" />
+    <rect x="30" y="84" width="145" height="14" rx="5" fill="#e4e4e7" fill-opacity="0.85" />
+    <rect x="30" y="114" width="150" height="10" rx="4" fill="#52525b" />
+    <rect x="30" y="138" width="125" height="10" rx="4" fill="#52525b" />
+  </g>
+  <g transform="translate(830 350)">
+    <rect width="230" height="200" rx="20" fill="#141622" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="2" />
+    <circle cx="38" cy="38" r="7" fill="#34d399" />
+    <rect x="30" y="84" width="120" height="14" rx="5" fill="#e4e4e7" fill-opacity="0.85" />
+    <rect x="30" y="114" width="170" height="10" rx="4" fill="#52525b" />
+    <rect x="30" y="138" width="135" height="10" rx="4" fill="#52525b" />
+  </g>
+  <g transform="translate(1155 350)">
+    <rect width="230" height="200" rx="20" fill="#141622" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="2" />
+    <circle cx="38" cy="38" r="7" fill="#fbbf24" />
+    <rect x="30" y="84" width="155" height="14" rx="5" fill="#fde68a" />
+    <rect x="30" y="114" width="160" height="10" rx="4" fill="#52525b" />
+    <rect x="30" y="138" width="100" height="10" rx="4" fill="#52525b" />
+  </g>
+</svg>

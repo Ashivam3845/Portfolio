@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Next.js 15 portfolio website for Shivam Patel, built with React 19, TypeScript, and Tailwind CSS. The site features animated UI components, third-party API integrations (Spotify, WakaTime), and a component-based architecture with custom UI libraries.
+This is a Next.js 15 portfolio website for **Shivam Aggarwal**, built with React 19, TypeScript, and Tailwind CSS. The site features a dual-theme design (dark *Obsidian Cosmos* and light *Architectural Studio*), animated UI components, dedicated pages for projects/achievements/certifications/blog, third-party API integrations (Spotify, WakaTime, GitHub), and a Markdown blog with security hardening.
 
 ## Development Commands
 
@@ -13,7 +13,7 @@ This is a Next.js 15 portfolio website for Shivam Patel, built with React 19, Ty
 npm run dev
 
 # Build for production
-npm build
+npm run build
 
 # Run production build locally
 npm start
@@ -25,119 +25,53 @@ npm run lint
 ## Architecture Overview
 
 ### App Structure
-- **Next.js App Router**: Uses the `src/app/` directory with App Router convention
+- **Next.js App Router**: `src/app/`
+- **Routes**:
+  - `/` — Main portfolio page (`Hero`, `Dashboard`, `Projects`, `Writing`, `Experience`, `Credentials`)
+  - `/projects` — Projects showcase page
+  - `/achievements` — Achievements and patents page
+  - `/certifications` — Certifications page
+  - `/blog` & `/blog/[slug]` — Markdown blog with `rehype-sanitize`, `rehype-pretty-code`, and TOC
+  - `/feed.xml`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image`
 - **Layout System**: Root layout (`src/app/layout.tsx`) wraps all pages with:
-  - `ThemeProvider` for dark mode support (defaults to dark theme)
-  - Global `Navbar` and `Footer` components
-  - Geist Sans and Geist Mono fonts
-  - Background decorative SVG overlay
+  - `ThemeProvider` (defaults to dark theme)
+  - `CursorField` dual-theme ambient canvas animation
+  - Global `Navbar`, `CommandPalette`, and `Footer`
+  - Geist Sans, Geist Mono, Instrument Serif, and Pacifico fonts
 
 ### Component Organization
-Components are organized into three main categories:
+1. **`src/components/ui/`** — Reusable UI primitives and animated components (`agent-terminal.tsx`, `cursor-field.tsx`, `blur-fade.tsx`, `tracing-beam.tsx`, `globe.tsx`, `marquee.tsx`, `number-ticker.tsx`, etc.)
+2. **`src/components/home/`** — Homepage feature sections (`hero.tsx`, `dashboard.tsx`, `projects.tsx`, `writing.tsx`, `experience.tsx`, `credentials.tsx`, `github-heatmap.tsx`)
+3. **`src/components/layout/`** — Shared layout components (`navbar.tsx`, `footer.tsx`, `section-heading.tsx`)
+4. **`src/components/projects/`** — Dedicated projects showcase components
+5. **`src/components/blog/`** — Table of contents and copy code button helpers
+6. **`src/components/command-palette/`** — Keyboard command palette (`Ctrl+K` / `Cmd+K`)
+7. **`src/components/magicui/`** — MagicUI components (`lens.tsx`, `rainbow-button.tsx`, `scratch-to-reveal.tsx`)
 
-1. **`src/components/ui/`** - Reusable UI primitives and animated components:
-   - Animation components: `blur-fade.tsx`, `tracing-beam.tsx`, `meteors.tsx`, `spotlight.tsx`
-   - Interactive elements: `button.tsx`, `shimmer-button.tsx`, `morphing-text.tsx`
-   - Data display: `globe.tsx`, `marquee.tsx`, `number-ticker.tsx`
-   - Base components: `card.tsx`, `badge.tsx`, `tooltip.tsx`
-
-2. **`src/components/home/`** - Page-specific feature sections:
-   - `hero.tsx` - Landing section
-   - `dashboard.tsx` - Live stats dashboard with API integrations
-   - `experience.tsx` - Work experience timeline
-   - `projects.tsx` - Project showcase
-
-3. **`src/components/layout/`** - Shared layout components:
-   - `navbar.tsx` - Site navigation
-   - `footer.tsx` - Site footer
-
-4. **`src/components/magicui/`** - Third-party MagicUI components
-
-### Data Management
-- **Central Data Source**: All content lives in `src/data/data.tsx`
-  - Experience entries with skills, dates, descriptions
-  - Project metadata including technologies, videos, thumbnails
-  - Navigation items
-  - Social links
-  - Tool icons and scratch reveal GIFs
-- **Pattern**: Components import and render from this centralized data object
+### Data & Configuration
+- **Central Site Config**: `src/lib/site.ts` (`SITE_URL`, `SITE_HOST`, `SITE_NAME`, `GITHUB_REPO`, etc.)
+- **URL Validation**: `src/lib/safe-url.ts` (`safeExternalUrl`)
+- **Central Content Data**: `src/data/data.tsx` (`profile`, `experience`, `education`, `projects`, `patents`, `achievements`, `certifications`, `skills`, `contact`, `nav`, `tools`, `scratchGifs`)
 
 ### API Routes
-Two serverless API routes handle external integrations:
-
-1. **`src/app/api/spotify/route.ts`**:
-   - Fetches recently played track from Spotify
-   - Uses OAuth refresh token flow
-   - Returns track metadata (title, artist, album, image URL)
-
-2. **`src/app/api/wakatime/route.ts`**:
-   - Fetches all-time coding hours from WakaTime
-   - Uses Basic auth with API key
-   - Returns total hours and formatted text
-   - Cached for 1 hour via `next.revalidate`
-
-### Custom Hooks
-- **`src/hooks/useSpotify.ts`**: Fetches and manages Spotify track state
-- **`src/hooks/useWakaTime.ts`**: Fetches and manages WakaTime coding stats
+- `src/app/api/spotify/route.ts` — Recently played track from Spotify
+- `src/app/api/wakatime/route.ts` — All-time coding hours from WakaTime
+- `src/app/api/github/route.ts` — GitHub contribution heatmap data
+- `src/app/api/github-stars/route.ts` — GitHub repository star count
 
 ### Styling System
-- **Tailwind CSS**: Configured in `tailwind.config.js` with custom animations
-  - Custom keyframes: `meteor`, `shimmer-slide`, `spin-around`, `wiggle`, `spin-grow`
-  - Dark mode via class strategy (`darkMode: "class"`)
-  - Includes MagicUI component paths in content scanning
-- **CSS Modules**: Used for complex grid layouts (e.g., `dashboard.module.css`)
-- **Utility Function**: `cn()` in `src/lib/utils.ts` combines clsx and tailwind-merge for conditional classes
+- **Tailwind CSS v4** with `tailwind.config.js` custom keyframes and `@tailwindcss/typography`
+- **Dual-theme palette** in `src/app/globals.css`:
+  - `:root` — Warm ivory *Architectural Studio* light theme with indigo/teal accents
+  - `.dark` — Obsidian dark theme with amber/violet accents
 
-### Environment Variables
-Required variables (see `.env.example`):
-```bash
-WAKATIME_API_KEY=          # From https://wakatime.com/settings/account
-SPOTIFY_CLIENT_ID=         # Spotify OAuth credentials
-SPOTIFY_CLIENT_SECRET=     # Follow: https://leerob.io/blog/spotify-api-nextjs
-SPOTIFY_REFRESH_TOKEN=     # Generated via OAuth flow
-```
-
-### TypeScript Configuration
-- Path alias: `@/*` maps to `src/*`
-- Strict mode enabled
-- Target: ES2017 with ESNext modules
-
-### Remote Images
-Next.js image optimization is configured for:
-- Spotify album covers (`i.scdn.co`)
-- Animated images (`www.animatedimages.org`)
-
-## Key Technical Patterns
-
-### Page Composition
-The home page (`src/app/page.tsx`) composes sections using:
-- Staggered `BlurFade` animations with delays
-- Sectioned layout with IDs for navigation
-- Max-width container (5xl) with responsive spacing
-
-### Animation Integration
-- **Framer Motion**: Used via `framer-motion` package for complex animations
-- **Tailwind Animations**: Custom keyframes for meteors, shimmer effects, wiggle
-- **CSS Modules**: Grid-based layouts with custom CSS where Tailwind is insufficient
-
-### Theme System
-- Uses `next-themes` package
-- Configured in `ThemeProvider` component with class-based dark mode
-- Default theme: dark
-- Integrated throughout UI components
-
-### Asset Organization
-Public assets in `/public/`:
-- `/experience/` - Company logos
-- `/projects/` - Project thumbnails and videos
-- `/tools/` - Tool/technology icons
-- `/layout/` - Background SVG elements
-- `/logo/` - Site logo and favicon variants
+### Security
+- Security headers and CSP configured in `next.config.ts`
+- Markdown sanitized via `rehype-sanitize` before `rehype-slug` and `rehype-pretty-code`
+- External URLs validated via `safeExternalUrl`
 
 ## Development Notes
-
-- **Component Import Path**: Always use `@/` alias (e.g., `@/components/ui/button`)
-- **Data Updates**: Modify `src/data/data.tsx` to update experience, projects, or navigation
-- **New UI Components**: Place in appropriate subfolder under `src/components/`
-- **Animations**: Leverage existing animation utilities in `tailwind.config.js` before adding new ones
-- **API Integration**: Follow existing pattern in `/api` routes with proper error handling and type safety
+- Always use `@/` import alias (maps to `src/*`)
+- Update `src/data/data.tsx` for content changes
+- Add blog posts as `.md` files in `src/content/blog/` with cover images in `public/blog/`
+- Note: `LICENSE` and `NOTICE` must remain intact per Apache License 2.0 requirements

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Autonomous rescue drone scanning terrain contours">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09090d" />
+      <stop offset="1" stop-color="#141422" />
+    </linearGradient>
+    <radialGradient id="beam" cx="0.5" cy="0.3" r="0.65">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.28" />
+      <stop offset="0.55" stop-color="#8b5cf6" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#09090d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <rect width="1600" height="900" fill="url(#beam)" />
+  <!-- Terrain contour arcs -->
+  <g fill="none" stroke="#a78bfa" stroke-opacity="0.22" stroke-width="2">
+    <ellipse cx="800" cy="690" rx="560" ry="120" />
+    <ellipse cx="800" cy="680" rx="440" ry="92" />
+    <ellipse cx="800" cy="670" rx="320" ry="66" />
+    <ellipse cx="800" cy="660" rx="200" ry="42" stroke="#fbbf24" stroke-opacity="0.65" />
+    <ellipse cx="800" cy="655" rx="95" ry="20" stroke="#fde68a" stroke-opacity="0.85" />
+  </g>
+  <!-- Scan cone -->
+  <polygon points="800,295 560,665 1040,665" fill="#fbbf24" fill-opacity="0.08" />
+  <line x1="800" y1="295" x2="560" y2="665" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8" />
+  <line x1="800" y1="295" x2="1040" y2="665" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8" />
+  <!-- Stylized quad-rotor silhouette -->
+  <g transform="translate(800 265)" stroke="#f4f4f5" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="-130" y1="-15" x2="130" y2="-15" stroke-opacity="0.85" />
+    <line x1="-100" y1="20" x2="100" y2="20" stroke-opacity="0.45" stroke-width="4" />
+    <circle cx="-135" cy="-15" r="46" stroke="#a78bfa" stroke-width="3" stroke-opacity="0.7" />
+    <circle cx="135" cy="-15" r="46" stroke="#a78bfa" stroke-width="3" stroke-opacity="0.7" />
+    <rect x="-42" y="-32" width="84" height="36" rx="12" fill="#18181b" stroke="#f4f4f5" stroke-width="3" />
+    <circle cx="0" cy="24" r="10" fill="#fbbf24" stroke="none" />
+  </g>
+  <!-- Detection ping -->
+  <circle cx="800" cy="655" r="10" fill="#fbbf24" />
+  <circle cx="800" cy="655" r="24" fill="none" stroke="#fde68a" stroke-opacity="0.65" stroke-width="2" />
+</svg>

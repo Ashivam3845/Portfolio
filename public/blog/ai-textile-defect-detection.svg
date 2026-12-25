@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fabric mesh scanned by an optical beam">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090a0f" />
+      <stop offset="1" stop-color="#151621" />
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fde68a" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <!-- Fabric weave grid -->
+  <g stroke="#a78bfa" stroke-opacity="0.16" stroke-width="1.5">
+    <path d="M180 120H1420M180 200H1420M180 280H1420M180 360H1420M180 440H1420M180 520H1420M180 600H1420M180 680H1420M180 760H1420" />
+    <path d="M260 120V780M360 120V780M460 120V780M560 120V780M660 120V780M760 120V780M860 120V780M960 120V780M1060 120V780M1160 120V780M1260 120V780M1360 120V780" />
+  </g>
+  <!-- Highlighted anomaly box -->
+  <rect x="660" y="360" width="200" height="160" rx="10" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="10 6" />
+  <circle cx="760" cy="440" r="32" fill="none" stroke="#fde68a" stroke-width="2" />
+  <circle cx="760" cy="440" r="8" fill="#fbbf24" />
+  <!-- Optical scan line -->
+  <line x1="120" y1="440" x2="1480" y2="440" stroke="url(#scan)" stroke-width="6" />
+  <rect x="120" y="422" width="1360" height="36" fill="url(#scan)" fill-opacity="0.16" />
+</svg>
