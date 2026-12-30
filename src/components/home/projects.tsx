@@ -20,12 +20,13 @@ import {
 } from "@tabler/icons-react";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
+import { ProjectFallbackVisual } from "@/components/projects/project-fallback-visual";
 import { AnimatePresence, motion } from "motion/react";
 import { safeExternalUrl } from "@/lib/safe-url";
 import { TransitionLink } from "@/components/ui/transition-link";
 
 /**
- * Renders the visual media (video or image) for a project preview.
+ * Renders the visual media (video, image, or stylized fallback) for a project preview.
  */
 function ProjectPreviewMedia({ project }: { project: ProjectEntry }) {
     return (
@@ -49,7 +50,9 @@ function ProjectPreviewMedia({ project }: { project: ProjectEntry }) {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center"
                 />
-            ) : null}
+            ) : (
+                <ProjectFallbackVisual project={project} compact />
+            )}
             <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent"
@@ -94,7 +97,7 @@ export default function Projects() {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
                     {/* Numbered Editorial Index Rows */}
                     <BlurFade delay={0.08} className="order-2 lg:order-1">
-                        <div className="divide-y divide-border/70 rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md">
+                        <div className="divide-y divide-border/70 rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md lg:max-h-[580px] lg:overflow-y-auto">
                             {projects.map((item, idx) => {
                                 const active = idx === selectedIdx;
                                 return (
@@ -138,7 +141,7 @@ export default function Projects() {
                                                             : "bg-secondary text-secondary-foreground"
                                                     }`}
                                                 >
-                                                    {item.type}
+                                                    {item.highlight || item.type}
                                                 </span>
                                             </div>
                                         </div>

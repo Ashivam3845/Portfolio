@@ -8,6 +8,7 @@ import {
   IconArrowUpRight,
   IconBrandGithub,
   IconLink,
+  IconLock,
   IconSettingsAutomation,
   IconSparkles,
   IconStack2,
@@ -16,10 +17,11 @@ import {
 import { data, type ProjectEntry } from "@/data/data";
 import { Badge } from "@/components/ui/badge";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
+import { ProjectFallbackVisual } from "@/components/projects/project-fallback-visual";
 import { safeExternalUrl } from "@/lib/safe-url";
 
 /**
- * Renders project video or image inside the detail showcase panel.
+ * Renders project video, image, or a stylized fallback preview card.
  */
 function ProjectDetailMedia({ project }: { project: ProjectEntry }) {
   return (
@@ -43,7 +45,9 @@ function ProjectDetailMedia({ project }: { project: ProjectEntry }) {
           sizes="(max-width: 1024px) 100vw, 40vw"
           className="object-cover object-center"
         />
-      ) : null}
+      ) : (
+        <ProjectFallbackVisual project={project} />
+      )}
     </div>
   );
 }
@@ -126,7 +130,7 @@ export function ProjectsShowcase() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[310px_1fr] lg:items-start">
         {/* Left Sidebar: Clickable Project List */}
         <aside className="lg:sticky lg:top-24">
-          <div className="divide-y divide-border/70 rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md">
+          <div className="divide-y divide-border/70 rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:border-border/70 dark:bg-card/85 dark:backdrop-blur-md lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
             {filtered.map((item, idx) => {
               const isSelected = activeProject?.title === item.title;
               return (
@@ -212,6 +216,11 @@ export function ProjectsShowcase() {
                       <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200/80 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-amber-300/25 dark:bg-amber-300/15 dark:text-amber-200">
                         <IconSparkles className="h-3 w-3" />
                         Flagship Project
+                      </span>
+                    )}
+                    {activeProject.highlight && (
+                      <span className="rounded-full border border-indigo-200/70 bg-indigo-50/70 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-amber-300/20 dark:bg-amber-300/10 dark:text-amber-200">
+                        {activeProject.highlight}
                       </span>
                     )}
                     <span className="rounded-full border border-border/80 bg-secondary/70 px-2.5 py-0.5 text-[11px] font-medium text-secondary-foreground">
@@ -308,7 +317,9 @@ export function ProjectsShowcase() {
                       Source Code &amp; Repository
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Explore implementation details on GitHub
+                      {activeProject.isPrivate
+                        ? "Private production repository — not publicly available"
+                        : "Explore implementation details on GitHub"}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -331,16 +342,23 @@ export function ProjectsShowcase() {
                         Live Preview
                       </Link>
                     )}
-                    <Link
-                      href={githubDestination}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-all hover:bg-slate-800 dark:border-amber-300/30 dark:bg-amber-300/15 dark:text-amber-200 dark:hover:bg-amber-300/25"
-                    >
-                      <IconBrandGithub className="h-4 w-4" />
-                      View GitHub Repo
-                      <IconArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                    {activeProject.isPrivate ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-zinc-100/80 px-4 py-2 text-xs font-medium text-muted-foreground dark:border-white/10 dark:bg-white/5">
+                        <IconLock className="h-3.5 w-3.5" />
+                        Private Repository
+                      </span>
+                    ) : (
+                      <Link
+                        href={githubDestination}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-all hover:bg-slate-800 dark:border-amber-300/30 dark:bg-amber-300/15 dark:text-amber-200 dark:hover:bg-amber-300/25"
+                      >
+                        <IconBrandGithub className="h-4 w-4" />
+                        View GitHub Repo
+                        <IconArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </motion.div>
