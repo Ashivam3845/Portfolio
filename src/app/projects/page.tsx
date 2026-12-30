@@ -33,8 +33,8 @@ export default function ProjectsPage() {
           </h1>
           <p className="text-muted-foreground text-lg mb-10 max-w-2xl">
             {data.projects.length} engineered systems spanning autonomous rescue
-            drones, industrial computer vision, behavioral ML, and full-stack AI
-            products.
+            drones, edge computer vision, generative &amp; agentic AI, fintech
+            production platforms, and full-stack automation.
           </p>
         </BlurFade>
 
