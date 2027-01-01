@@ -9,7 +9,7 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 import { Badge } from "@/components/ui/badge";
-import { data } from "@/data/data";
+import { getPortfolioData } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     "Hackathon victories, Smart India Hackathon 2024 win, coding milestones, and filed patents by Shivam Aggarwal.",
 };
 
-export default function AchievementsPage() {
+export default async function AchievementsPage() {
+  const { achievements, patents, site } = await getPortfolioData();
   return (
     <div className="relative z-10 pt-32 sm:pt-40 pb-16 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
@@ -39,8 +40,7 @@ export default function AchievementsPage() {
             .
           </h1>
           <p className="text-muted-foreground text-lg mb-12 max-w-2xl">
-            National hackathon wins, problem-solving milestones, and filed
-            intellectual property across disaster robotics and smart systems.
+            {site.achievementsHeadingNote}
           </p>
         </BlurFade>
 
@@ -54,7 +54,7 @@ export default function AchievementsPage() {
           </div>
 
           <div className="flex flex-col gap-4">
-            {data.achievements.map((item, index) => (
+            {achievements.map((item, index) => (
               <BlurFade
                 key={item.title}
                 delay={0.05 + index * 0.05}
@@ -107,7 +107,7 @@ export default function AchievementsPage() {
           </div>
 
           <div className="flex flex-col gap-4">
-            {data.patents.map((patent, index) => (
+            {patents.map((patent, index) => (
               <BlurFade
                 key={patent.id}
                 delay={0.05 + index * 0.05}

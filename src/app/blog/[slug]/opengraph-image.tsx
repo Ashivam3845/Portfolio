@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug } from "@/lib/blog";
+import { getPostBySlugAsync } from "@/lib/content";
 import { SITE_HOST, SITE_NAME } from "@/lib/site";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export const alt = "Blog post";
 export const size = { width: 1200, height: 630 };
@@ -14,7 +14,7 @@ interface Props {
 
 export default async function OGImage({ params }: Props) {
     const { slug } = await params;
-    const post = getPostBySlug(slug);
+    const post = await getPostBySlugAsync(slug);
     const title = post?.title ?? "Blog post";
     const description = post?.description ?? "";
     const date = post?.date

@@ -1,6 +1,12 @@
 "use client";
 
-import { data } from "@/data/data";
+import {
+  data,
+  type AchievementEntry,
+  type CertificationEntry,
+  type PatentEntry,
+  type SkillGroup,
+} from "@/data/data";
 import { BlurFade } from "@/components/ui/blur-fade";
 import {
   SectionHeading,
@@ -18,7 +24,19 @@ import {
 } from "@tabler/icons-react";
 import { TransitionLink } from "@/components/ui/transition-link";
 
-export default function Credentials() {
+interface CredentialsProps {
+  achievements?: AchievementEntry[];
+  patents?: PatentEntry[];
+  certifications?: CertificationEntry[];
+  skills?: SkillGroup[];
+}
+
+export default function Credentials({
+  achievements = data.achievements,
+  patents = data.patents,
+  certifications = data.certifications,
+  skills = data.skills,
+}: CredentialsProps) {
   return (
     <div className="flex flex-col space-y-16 sm:space-y-24">
       {/* Achievements & Patents */}
@@ -29,7 +47,7 @@ export default function Credentials() {
             Achievements
           </SectionHeading>
           <div className="flex flex-col gap-4">
-            {data.achievements.map((item, index) => (
+            {achievements.map((item, index) => (
               <BlurFade
                 key={item.title}
                 delay={0.08 + index * 0.05}
@@ -81,7 +99,7 @@ export default function Credentials() {
             Research &amp; Patents
           </SectionHeading>
           <div className="flex flex-col gap-4">
-            {data.patents.map((patent, index) => (
+            {patents.map((patent, index) => (
               <BlurFade
                 key={patent.id}
                 delay={0.08 + index * 0.05}
@@ -122,7 +140,7 @@ export default function Credentials() {
           Certifications
         </SectionHeading>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {data.certifications.map((cert, index) => (
+          {certifications.map((cert, index) => (
             <BlurFade
               key={cert.title}
               delay={0.08 + index * 0.05}
@@ -167,7 +185,7 @@ export default function Credentials() {
           Technical Skills
         </SectionHeading>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.skills.map((group, index) => (
+          {skills.map((group, index) => (
             <BlurFade
               key={group.category}
               delay={0.06 + index * 0.04}

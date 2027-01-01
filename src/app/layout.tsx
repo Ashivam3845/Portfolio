@@ -10,7 +10,7 @@ import Image from "next/image";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CommandPalette } from "@/components/command-palette/command-palette";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPostsAsync, getPortfolioData } from "@/lib/content";
 import { ViewTransitions } from "next-view-transitions";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -36,43 +36,55 @@ const instrument = Instrument_Serif({
   weight: "400",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  icons: {
-    icon: [
-      { url: "/logo/logo.svg", type: "image/svg+xml" },
-      { url: "/favicon-196.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.ico" },
-    ],
-    apple: [{ url: "/apple-icon-180.png", sizes: "180x180" }],
-  },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    siteName: SITE_NAME,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
-  alternates: {
-    types: {
-      "application/rss+xml": "/feed.xml",
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getPortfolioData();
+  const url = site.siteUrl || SITE_URL;
+  const title = site.siteTitle || SITE_TITLE;
+  const description = site.siteDescription || SITE_DESCRIPTION;
+  const siteName = site.name || SITE_NAME;
 
-export default function RootLayout({
+  return {
+    metadataBase: new URL(url),
+    title,
+    description,
+    icons: {
+      icon: [
+        { url: "/logo/logo.svg", type: "image/svg+xml" },
+        { url: "/favicon-196.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon.ico" },
+      ],
+      apple: [{ url: "/apple-icon-180.png", sizes: "180x180" }],
+    },
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      siteName,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    alternates: {
+      types: {
+        "application/rss+xml": "/feed.xml",
+      },
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const palettePosts = getAllPosts().map((p) => ({
+  const [portfolio, posts] = await Promise.all([
+    getPortfolioData(),
+    getAllPostsAsync(),
+  ]);
+  const palettePosts = posts.map((p) => ({
     slug: p.slug,
     title: p.title,
     description: p.description,
@@ -100,7 +112,7 @@ export default function RootLayout({
               aria-hidden="true"
             />
             {children}
-            <Footer />
+            <Footer site={portfolio.site} contacts={portfolio.contacts} />
             </div>
           </ThemeProvider>
           <Analytics />

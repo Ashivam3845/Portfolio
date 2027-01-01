@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/blog";
+import { getAllPostsAsync, getPortfolioData } from "@/lib/content";
 import Link from "next/link";
 import Image from "next/image";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -11,8 +11,11 @@ export const metadata = {
   description: "Thoughts on AI, software engineering, projects, and more.",
 };
 
-export default function BlogPage() {
-  const posts = getAllPosts();
+export default async function BlogPage() {
+  const [posts, { site }] = await Promise.all([
+    getAllPostsAsync(),
+    getPortfolioData(),
+  ]);
 
   return (
     <div className="relative z-10 pt-32 sm:pt-40 pb-16 px-3 sm:px-4">
@@ -33,8 +36,7 @@ export default function BlogPage() {
             .
           </h1>
           <p className="text-muted-foreground text-lg mb-16">
-            Thoughts on software engineering, design, and things I find
-            interesting.
+            {site.blogHeadingNote}
           </p>
         </BlurFade>
 

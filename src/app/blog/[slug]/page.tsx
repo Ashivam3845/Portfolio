@@ -1,4 +1,5 @@
-import { getAllPosts, getPostBySlug, renderMarkdown } from "@/lib/blog";
+import { getAllPostsAsync, getPostBySlugAsync } from "@/lib/content";
+import { renderMarkdown } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { BlurFade } from "@/components/ui/blur-fade";
@@ -10,20 +11,20 @@ import { IconArrowLeft, IconCalendar, IconClock } from "@tabler/icons-react";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const posts = getAllPosts();
+  const posts = await getAllPostsAsync();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlugAsync(slug);
   if (!post) return {};
   const postUrl = `${SITE_URL}/blog/${slug}`;
   return {
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlugAsync(slug);
   if (!post) notFound();
   const html = await renderMarkdown(post.content);
 

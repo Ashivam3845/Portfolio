@@ -27,9 +27,28 @@ import { SoundWave } from "@/components/ui/sound-wave";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 import { safeExternalUrl } from "@/lib/safe-url";
+import { ContactIcon } from "@/components/icon-by-key";
+import {
+  DEFAULT_PORTFOLIO_DATA,
+  type ContactItem,
+  type ToolItem,
+} from "@/lib/content-types";
 
+interface DashboardProps {
+  locationLabel?: string;
+  contacts?: ContactItem[];
+  tools?: ToolItem[];
+  favoriteLanguage?: ToolItem;
+  scratchGifs?: string[];
+}
 
-export default function Dashboard() {
+export default function Dashboard({
+  locationLabel = DEFAULT_PORTFOLIO_DATA.site.dashboardLocationLabel,
+  contacts = DEFAULT_PORTFOLIO_DATA.contacts,
+  tools = DEFAULT_PORTFOLIO_DATA.tools,
+  favoriteLanguage = DEFAULT_PORTFOLIO_DATA.favoriteLanguage,
+  scratchGifs = data.scratchGifs,
+}: DashboardProps) {
   const { totalHours } = useWakaTime();
   const totalCoffees = Math.ceil(totalHours / 4);
   const { track } = useSpotify();
@@ -38,17 +57,18 @@ export default function Dashboard() {
   const spotlightColor = useAlbumColor(track?.albumImageUrl || null);
 
   const dashboardIconClass = "h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-primary";
+  const gifPool = scratchGifs.length > 0 ? scratchGifs : data.scratchGifs;
 
   useEffect(() => {
-    // Randomly select a GIF on mount
-    const randomGif = data.scratchGifs[Math.floor(Math.random() * data.scratchGifs.length)];
-    setScratchGif(randomGif);
-  }, []);
+    const randomGif = gifPool[Math.floor(Math.random() * gifPool.length)];
+    setScratchGif(randomGif ?? "");
+  }, [gifPool]);
 
   const pickNewGif = () => {
-    const availableGifs = data.scratchGifs.filter(gif => gif !== scratchGif);
-    const randomGif = availableGifs[Math.floor(Math.random() * availableGifs.length)];
-    setScratchGif(randomGif);
+    const availableGifs = gifPool.filter((gif) => gif !== scratchGif);
+    const pool = availableGifs.length > 0 ? availableGifs : gifPool;
+    const randomGif = pool[Math.floor(Math.random() * pool.length)];
+    setScratchGif(randomGif ?? "");
   };
 
   const handleScratchComplete = () => {
@@ -66,7 +86,7 @@ export default function Dashboard() {
         <GridItem
           area="location"
           icon={<IconMapPin className={dashboardIconClass} />}
-          title="Haryana, India → Bangalore, India"
+          title={locationLabel}
           transitionDuration="100ms"
           cursorEmoji="✈️"
         >
@@ -126,7 +146,7 @@ export default function Dashboard() {
           transitionDuration="300ms"
           cursorEmoji="❤️"
         >
-          <FavoriteLanguage />
+          <FavoriteLanguage fav={favoriteLanguage} />
         </GridItem>
         <GridItem
           area="tools"
@@ -135,7 +155,7 @@ export default function Dashboard() {
           transitionDuration="400ms"
           cursorEmoji="🔧"
         >
-          <ToolsMarquee />
+          <ToolsMarquee tools={tools} />
         </GridItem>
         <GridItem
           area="contact"
@@ -144,7 +164,7 @@ export default function Dashboard() {
           transitionDuration="500ms"
           cursorEmoji="🔗"
         >
-          <ContactMe />
+          <ContactMe contacts={contacts} />
         </GridItem>
         <GridItem
           area="scratch"
@@ -357,10 +377,10 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
   return content;
 };
 
-const ContactMe = () => {
+const ContactMe = ({ contacts }: { contacts: ContactItem[] }) => {
   return (
     <div className="flex flex-col gap-3 sm:gap-4 sm:p-4">
-      {data.contact.map(({ href, label, icon, aria }) => {
+      {contacts.map(({ href, label, iconKey, aria }) => {
         const isExternal = href.startsWith("http");
         return (
           <a
@@ -371,10 +391,10 @@ const ContactMe = () => {
             aria-label={aria}
             className="flex items-center gap-2 group"
           >
-            {React.cloneElement(icon, {
-              className:
-                "h-5 w-5 text-muted-foreground transition-all group-hover:animate-wiggle group-hover:scale-125 group-hover:text-primary",
-            })}
+            <ContactIcon
+              iconKey={iconKey}
+              className="h-5 w-5 text-muted-foreground transition-all group-hover:animate-wiggle group-hover:scale-125 group-hover:text-primary"
+            />
             <span className="text-muted-foreground transition-all group-hover:text-primary group-hover:font-bold">
               {label}
             </span>
@@ -480,7 +500,7 @@ const Tool = ({ name, icon }: { name: string; icon: string }) => {
   );
 };
 
-const ToolsMarquee = () => {
+const ToolsMarquee = ({ tools }: { tools: ToolItem[] }) => {
   const { theme, resolvedTheme } = useTheme();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -494,7 +514,7 @@ const ToolsMarquee = () => {
 
   const currentTheme = resolvedTheme || theme || "dark";
 
-  const processedToolsData = data.tools.map(({ name, icon, themeDependent }) => ({
+  const processedToolsData = tools.map(({ name, icon, themeDependent }) => ({
     name,
     icon: `/tools/${icon}${themeDependent && currentTheme === "dark" ? "-dark" : ""}.svg`,
   }));
@@ -514,7 +534,7 @@ const ToolsMarquee = () => {
 };
 
 
-const FavoriteLanguage = () => {
+const FavoriteLanguage = ({ fav }: { fav: ToolItem }) => {
   const { theme, resolvedTheme } = useTheme();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -527,25 +547,25 @@ const FavoriteLanguage = () => {
   }
 
   const currentTheme = theme || resolvedTheme || "light";
-  const fav = data.favoriteLanguage[0] ?? {
+  const resolvedFav = fav ?? {
     name: "Python",
     icon: "python",
     themeDependent: false,
   };
 
-  const iconPath = `/tools/${fav.icon}${fav.themeDependent && currentTheme === "dark" ? "-dark" : ""}.svg`;
+  const iconPath = `/tools/${resolvedFav.icon}${resolvedFav.themeDependent && currentTheme === "dark" ? "-dark" : ""}.svg`;
 
   return (
     <div className="flex items-center justify-start h-full">
       <Image
         src={iconPath}
-        alt={`${fav.name} Icon`}
+        alt={`${resolvedFav.name} Icon`}
         width={24}
         height={24}
         className="h-6 w-6 sm:h-8 sm:w-8 ml-1 mb-1"
       />
       <span className="ml-2 sm:ml-3 mb-1 text-md sm:text-lg font-normal tracking-tight text-muted-foreground">
-        {fav.name}
+        {resolvedFav.name}
       </span>
     </div>
   );

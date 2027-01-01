@@ -82,8 +82,11 @@ function ProjectExternalPill({ href }: { href: string }) {
     );
 }
 
-export default function Projects() {
-    const projects = data.projects;
+export default function Projects({
+    projects = data.projects,
+}: {
+    projects?: ProjectEntry[];
+}) {
     const [selectedIdx, setSelectedIdx] = useState(0);
     const current = projects[selectedIdx] ?? projects[0];
 

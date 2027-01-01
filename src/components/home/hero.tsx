@@ -14,17 +14,24 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { data } from "@/data/data";
+import { ContactIcon } from "@/components/icon-by-key";
+import {
+  DEFAULT_PORTFOLIO_DATA,
+  type ContactItem,
+  type SiteContent,
+} from "@/lib/content-types";
 
-const FOCUS_DOMAINS = [
-  "MLOps & Pipelines",
-  "Computer Vision",
-  "3 Filed Patents",
-  "Full-Stack Systems",
-];
+interface HeroProps {
+  site?: SiteContent;
+  contacts?: ContactItem[];
+}
 
-export default function Hero() {
+export default function Hero({
+  site = DEFAULT_PORTFOLIO_DATA.site,
+  contacts = DEFAULT_PORTFOLIO_DATA.contacts,
+}: HeroProps) {
   const [wiggleIcon, setWiggleIcon] = useState<string | null>(null);
-  const { status, dotColor } = getStatus();
+  const { status, dotColor } = getStatus(site);
   const ctaRef = useRef<HTMLAnchorElement>(null);
 
   const handleIconClick = (iconName: string) => {
@@ -98,15 +105,15 @@ export default function Hero() {
                 {status}
               </span>
               <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.28em] text-indigo-700/85 dark:text-amber-200/75">
-                MLOps · AI Systems · Full-Stack
+                {site.heroEyebrow}
               </span>
             </div>
 
             <h1 className="mt-5 sm:mt-6 font-[family-name:var(--font-display)] text-[2.75rem] xs:text-5xl leading-[0.92] tracking-tight text-slate-950 sm:text-7xl lg:text-[5.5rem] dark:text-zinc-50">
-              Shivam{" "}
+              {site.firstName}{" "}
               <span className="relative inline-block">
                 <span className="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 bg-clip-text text-transparent dark:from-amber-200 dark:via-amber-50 dark:to-violet-300">
-                  Aggarwal
+                  {site.lastName}
                 </span>
                 <span
                   aria-hidden
@@ -116,14 +123,11 @@ export default function Hero() {
             </h1>
 
             <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-300">
-              Computer Science Graduated specializing in AI with hands-on
-              experience in MLOps, ML pipelines, and scalable full-stack
-              products. Smart India Hackathon winner and holder of three filed
-              patents.
+              {site.heroBio}
             </p>
 
             <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
-              {FOCUS_DOMAINS.map((domain) => (
+              {site.heroFocusDomains.map((domain) => (
                 <span
                   key={domain}
                   className="rounded-md border border-zinc-200/90 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-indigo-300 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.04] dark:font-normal dark:text-zinc-300 dark:shadow-none dark:backdrop-blur-sm dark:hover:border-amber-300/30 dark:hover:text-amber-100"
@@ -165,6 +169,7 @@ export default function Hero() {
 
               <div className="flex items-center sm:ml-1 sm:pl-3 sm:border-l sm:border-zinc-300/70 dark:sm:border-white/10">
                 <ContactIcons
+                  contacts={contacts}
                   wiggleIcon={wiggleIcon}
                   handleIconClick={handleIconClick}
                 />
@@ -183,17 +188,24 @@ export default function Hero() {
   );
 }
 
-const getStatus = () => {
+const getStatus = (site: SiteContent) => {
   const now = new Date();
-  const localTime = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Kolkata",
-    hour: "numeric",
-    hour12: false,
-  }).format(now);
+  let currentHour = 12;
+  try {
+    const localTime = new Intl.DateTimeFormat("en-US", {
+      timeZone: site.availabilityTimezone || "Asia/Kolkata",
+      hour: "numeric",
+      hour12: false,
+    }).format(now);
+    currentHour = parseInt(localTime, 10);
+  } catch {
+    currentHour = 12;
+  }
 
-  const currentHour = parseInt(localTime, 10);
-
-  if (currentHour >= 8 && currentHour < 22) {
+  if (
+    currentHour >= site.availabilityStartHour &&
+    currentHour < site.availabilityEndHour
+  ) {
     return { status: "Available", dotColor: "green" };
   }
   return { status: "Away", dotColor: "amber" };
@@ -207,15 +219,23 @@ const iconClass = (label: string, wiggleIcon: string | null) =>
   } hover:scale-125 hover:text-indigo-600 dark:hover:text-amber-200 transition-transform duration-300`;
 
 function ContactIcons({
+  contacts,
   wiggleIcon,
   handleIconClick,
 }: {
+  contacts: ContactItem[];
   wiggleIcon: string | null;
   handleIconClick: (label: string) => void;
 }) {
+  const list = contacts.length > 0 ? contacts : data.contact.map((c) => ({
+    label: c.label,
+    href: c.href,
+    aria: c.aria,
+    iconKey: "globe" as const,
+  }));
   return (
     <div className="flex flex-row items-center gap-4">
-      {data.contact
+      {list
         .filter((link) => link.label !== "Instagram")
         .map((link) => {
           const isExternal = link.href.startsWith("http");
@@ -229,9 +249,10 @@ function ContactIcons({
                   aria-label={link.aria}
                   onClick={() => handleIconClick(link.label.toLowerCase())}
                 >
-                  {React.cloneElement(link.icon, {
-                    className: iconClass(link.label, wiggleIcon),
-                  })}
+                  <ContactIcon
+                    iconKey={link.iconKey}
+                    className={iconClass(link.label, wiggleIcon)}
+                  />
                 </a>
               </TooltipTrigger>
               <TooltipContent side="bottom">{link.label}</TooltipContent>

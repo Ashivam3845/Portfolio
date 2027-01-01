@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/blog";
+import { getAllPostsAsync, getPortfolioData } from "@/lib/content";
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const SITE_DESCRIPTION =
@@ -24,12 +24,18 @@ function toSafeUtcDate(rawDate: string | undefined): string {
 }
 
 export async function GET() {
-  const posts = getAllPosts();
+  const [posts, { site }] = await Promise.all([
+    getAllPostsAsync(),
+    getPortfolioData(),
+  ]);
+  const siteUrl = site.siteUrl || SITE_URL;
+  const siteName = site.name || SITE_NAME;
+  const siteEmail = site.email || SITE_EMAIL;
   const lastBuild = toSafeUtcDate(posts[0]?.date);
 
   const items = posts
     .map((post) => {
-      const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
+      const url = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
       const pubDate = toSafeUtcDate(post.date);
       const tags = Array.isArray(post.tags) ? post.tags : [];
       const categories = tags
@@ -49,13 +55,13 @@ ${categories}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>${escapeXml(SITE_NAME)}</title>
-  <link>${escapeXml(SITE_URL)}</link>
-  <description>${escapeXml(SITE_DESCRIPTION)}</description>
+  <title>${escapeXml(siteName)}</title>
+  <link>${escapeXml(siteUrl)}</link>
+  <description>${escapeXml(site.blogHeadingNote || SITE_DESCRIPTION)}</description>
   <language>en-us</language>
   <lastBuildDate>${lastBuild}</lastBuildDate>
-  <managingEditor>${escapeXml(`${SITE_EMAIL} (${SITE_NAME})`)}</managingEditor>
-  <atom:link href="${escapeXml(`${SITE_URL}/feed.xml`)}" rel="self" type="application/rss+xml" />
+  <managingEditor>${escapeXml(`${siteEmail} (${siteName})`)}</managingEditor>
+  <atom:link href="${escapeXml(`${siteUrl}/feed.xml`)}" rel="self" type="application/rss+xml" />
 ${items}
 </channel>
 </rss>`;

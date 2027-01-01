@@ -12,8 +12,20 @@ import { useGitHubStars } from "@/hooks/useGitHubStars";
 import { data } from "@/data/data";
 import { safeExternalUrl } from "@/lib/safe-url";
 import { GITHUB_REPO_URL } from "@/lib/site";
+import { ContactIcon } from "@/components/icon-by-key";
+import {
+  DEFAULT_PORTFOLIO_DATA,
+  type ContactItem,
+  type SiteContent,
+} from "@/lib/content-types";
 
-export const Footer = () => {
+export const Footer = ({
+  site = DEFAULT_PORTFOLIO_DATA.site,
+  contacts = DEFAULT_PORTFOLIO_DATA.contacts,
+}: {
+  site?: SiteContent;
+  contacts?: ContactItem[];
+}) => {
     const [sent, setSent] = useState(false);
     const waveRef = useRef<HTMLSpanElement>(null);
     const waveInView = useInView(waveRef, { amount: 0.5 });
@@ -80,7 +92,7 @@ export const Footer = () => {
                         </span>
                     </h2>
                     <a
-                        href="mailto:ashivam179@gmail.com"
+                        href={`mailto:${site.email}`}
                         onClick={handleSendClick}
                         className="group inline-block active:scale-95 transition-transform duration-150"
                     >
@@ -144,10 +156,10 @@ export const Footer = () => {
                             />
                         )}
                         <p className="text-sm font-semibold tracking-tight text-primary">
-                            Shivam Aggarwal
+                            {site.name}
                         </p>
                         <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">
-                            AI & Software Engineer building intelligent, scalable full-stack systems and expressive interfaces.
+                            {site.footerTagline}
                         </p>
                     </div>
 
@@ -174,7 +186,7 @@ export const Footer = () => {
                             Connect
                         </h3>
                         <ul className="flex flex-col gap-2">
-                            {data.contact.map((item) => (
+                            {contacts.map((item) => (
                                 <li key={item.label}>
                                     <a
                                         href={item.href}
@@ -183,7 +195,7 @@ export const Footer = () => {
                                         aria-label={item.aria}
                                         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
                                     >
-                                        {item.icon}
+                                        <ContactIcon iconKey={item.iconKey} className="h-5 w-5" />
                                         {item.label}
                                     </a>
                                 </li>
@@ -205,7 +217,7 @@ export const Footer = () => {
                 {/* Bottom row */}
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between items-center border-t border-border/50 pt-6 pb-6">
                     <p className="text-xs text-muted-foreground leading-none">
-                        &copy; {new Date().getFullYear()} Shivam Aggarwal. All rights reserved.
+                        &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
                     </p>
                     <p className="text-xs text-muted-foreground leading-none">
                         Built with ❤️ using React, Next.js and Tailwind

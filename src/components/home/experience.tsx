@@ -3,13 +3,21 @@
 // import { cn } from "@/lib/utils";
 import { TracingBeam } from "../ui/tracing-beam"
 import Image from "next/image";
-import { data } from "@/data/data"
+import { data, type EducationEntry, type ExperienceEntry } from "@/data/data"
 import { BlurFade } from "@/components/ui/blur-fade";
 import { SectionHeading, headingIconClass } from "@/components/layout/section-heading";
 import { IconBriefcase2, IconSchool } from "@tabler/icons-react"
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 
-export default function Experience() {
+interface ExperienceProps {
+  experience?: ExperienceEntry[];
+  education?: EducationEntry;
+}
+
+export default function Experience({
+  experience = data.experience,
+  education = data.education,
+}: ExperienceProps) {
   return (
     <div className="flex flex-col">
       <SectionHeading icon={<IconBriefcase2 className={headingIconClass} />}>
@@ -17,7 +25,7 @@ export default function Experience() {
       </SectionHeading>
       <TracingBeam>
         <div className="space-y-4">
-          {data.experience.map((item, index) => (
+          {experience.map((item, index) => (
             <BlurFade key={`${item.company}-${item.role}-${index}`} delay={0.10 + index * .05} direction="right" inView>
               <ExperienceItem
                 image={item.image}
@@ -39,14 +47,14 @@ export default function Experience() {
           Education
         </SectionHeading>
         <ExperienceItem
-          image={data.education.image}
-          company={data.education.institution}
-          role={data.education.degree}
-          date={data.education.date}
-          description={data.education.description}
-          location={data.education.location}
-          skills={data.education.skills}
-          href={data.education.href}
+          image={education.image}
+          company={education.institution}
+          role={education.degree}
+          date={education.date}
+          description={education.description}
+          location={education.location}
+          skills={education.skills}
+          href={education.href}
         />
       </BlurFade>
     </div>

@@ -56,31 +56,37 @@ function ProjectDetailMedia({ project }: { project: ProjectEntry }) {
  * Master-detail project showcase: selectable project list on the left,
  * structured detailed case study on the right.
  */
-export function ProjectsShowcase() {
+export function ProjectsShowcase({
+  projects = data.projects,
+  githubFallback = data.profile.github,
+}: {
+  projects?: ProjectEntry[];
+  githubFallback?: string;
+}) {
   const [selectedType, setSelectedType] = useState<string>("All");
   const [selectedTitle, setSelectedTitle] = useState<string>(
-    data.projects[0]?.title ?? "",
+    projects[0]?.title ?? "",
   );
 
   const types = useMemo(() => {
     const unique = Array.from(
-      new Set(data.projects.map((p) => p.type).filter(Boolean)),
+      new Set(projects.map((p) => p.type).filter(Boolean)),
     );
     return ["All", ...unique];
-  }, []);
+  }, [projects]);
 
   const filtered = useMemo(() => {
-    if (selectedType === "All") return data.projects;
-    return data.projects.filter((p) => p.type === selectedType);
-  }, [selectedType]);
+    if (selectedType === "All") return projects;
+    return projects.filter((p) => p.type === selectedType);
+  }, [projects, selectedType]);
 
   const activeProject =
     filtered.find((p) => p.title === selectedTitle) ?? filtered[0];
 
   const githubDestination = safeExternalUrl(
-    activeProject?.githubUrl ?? data.profile.github,
+    activeProject?.githubUrl ?? githubFallback,
     ["github.com"],
-    data.profile.github,
+    githubFallback,
   );
   const liveDestination = safeExternalUrl(activeProject?.href);
   const hasLiveLink = Boolean(liveDestination && liveDestination !== "#");
@@ -105,8 +111,8 @@ export function ProjectsShowcase() {
                 setSelectedType(type);
                 const nextList =
                   type === "All"
-                    ? data.projects
-                    : data.projects.filter((p) => p.type === type);
+                    ? projects
+                    : projects.filter((p) => p.type === type);
                 if (
                   nextList.length > 0 &&
                   !nextList.some((p) => p.title === selectedTitle)

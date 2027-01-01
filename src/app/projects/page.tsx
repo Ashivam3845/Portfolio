@@ -2,7 +2,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { ProjectsShowcase } from "@/components/projects/projects-showcase";
-import { data } from "@/data/data";
+import { getPortfolioData } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
     "AI, edge computer vision, MLOps, and full-stack engineering projects built by Shivam Aggarwal.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const { projects, site } = await getPortfolioData();
   return (
     <div className="relative z-10 pt-32 sm:pt-40 pb-16 px-4 sm:px-6">
       <div className="mx-auto max-w-7xl">
@@ -32,13 +33,11 @@ export default function ProjectsPage() {
             .
           </h1>
           <p className="text-muted-foreground text-lg mb-10 max-w-2xl">
-            {data.projects.length} engineered systems spanning autonomous rescue
-            drones, edge computer vision, generative &amp; agentic AI, fintech
-            production platforms, and full-stack automation.
+            {projects.length} {site.projectsHeadingNote}
           </p>
         </BlurFade>
 
-        <ProjectsShowcase />
+        <ProjectsShowcase projects={projects} githubFallback={site.githubUrl} />
       </div>
     </div>
   );

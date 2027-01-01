@@ -8,7 +8,7 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 import { Badge } from "@/components/ui/badge";
-import { data } from "@/data/data";
+import { getPortfolioData } from "@/lib/content";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     "Verified certifications and technical skills of Shivam Aggarwal across Generative AI, MLOps, Data Analytics, and Software Engineering.",
 };
 
-export default function CertificationsPage() {
+export default async function CertificationsPage() {
+  const { certifications, skills, site } = await getPortfolioData();
   return (
     <div className="relative z-10 pt-32 sm:pt-40 pb-16 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
@@ -38,14 +39,13 @@ export default function CertificationsPage() {
             .
           </h1>
           <p className="text-muted-foreground text-lg mb-12 max-w-2xl">
-            Courses, credentials, and core technical competencies across
-            Generative AI, data analytics, MLOps, and full-stack development.
+            {site.certificationsHeadingNote}
           </p>
         </BlurFade>
 
         <section aria-label="Certifications" className="mb-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {data.certifications.map((cert, index) => (
+            {certifications.map((cert, index) => (
               <BlurFade
                 key={cert.title}
                 delay={0.05 + index * 0.05}
@@ -94,7 +94,7 @@ export default function CertificationsPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {data.skills.map((group, index) => (
+            {skills.map((group, index) => (
               <BlurFade
                 key={group.category}
                 delay={0.05 + index * 0.04}
